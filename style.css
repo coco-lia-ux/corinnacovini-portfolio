@@ -2302,3 +2302,19 @@ img[src="nfw26-hall.jpg"] {
     white-space: nowrap;
   }
 }
+
+/* Credits sit low, close to the closing line */
+#top .credits {
+  margin-top: clamp(6rem,10vw,9rem);
+}
+#top .credits-title {
+  margin: 0 0 1rem;
+  font-size: .75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: var(--ink);
+}
+.contact {
+  margin-top: 2rem;
+}
