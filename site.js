@@ -14,8 +14,6 @@
   function sel(i,focus){
    panels.forEach(function(p,j){p.classList.toggle('on',j===i);btns[j].setAttribute('aria-selected',j===i?'true':'false');btns[j].tabIndex=j===i?0:-1;});
    if(focus){btns[i].focus();}
-   /* bring the chosen tab into its own row; never move the page */
-  var b=btns[i];if(b.offsetLeft<tl.scrollLeft)tl.scrollLeft=b.offsetLeft;else if(b.offsetLeft+b.offsetWidth>tl.scrollLeft+tl.clientWidth)tl.scrollLeft=b.offsetLeft+b.offsetWidth-tl.clientWidth;
   }
   m.appendChild(tl);
   var mq=window.matchMedia('(max-width:860px)');
@@ -184,12 +182,16 @@
 (function(){
   var v=document.getElementById('plv');if(!v)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.setAttribute('data-step','mock');return}
-  var phone=matchMedia('(max-width:860px)'),steps=[['plan',2200],['mock',4000],['zoom',1300],['photo',4800]],i=0,tm=null,seen=false;
+  var phone=matchMedia('(max-width:860px)'),steps=[['plan',2200],['mock',4000],['zoom',1300],['photo',4800]],i=0,tm=null,seen=false,q=function(s){return v.querySelector(s)};
+  var pic={plan:q('.pl-plan img'),mock:q('.ov'),zoom:q('.ph'),photo:q('.ph')};
   function show(n){
     i=n%steps.length;
     if(steps[i][0]==='zoom'&&!phone.matches)i++;
+    /* never show a step before its picture is here */
+    var im=pic[steps[i][0]],k=i;clearTimeout(tm);
+    if(im&&!(im.complete&&im.naturalWidth)){im.loading='eager';tm=setTimeout(function(){if(seen)show(k)},250);return}
     v.setAttribute('data-step',steps[i][0]);
-    clearTimeout(tm);tm=setTimeout(function(){if(seen)show(i+1)},steps[i][1]);
+    tm=setTimeout(function(){if(seen)show(i+1)},steps[i][1]);
   }
   if(!('IntersectionObserver' in window)){seen=true;show(0);return}
   new IntersectionObserver(function(es){var now=es[es.length-1].isIntersecting;if(now&&!seen){seen=true;show(0)}else if(!now){seen=false;clearTimeout(tm)}},{threshold:.3}).observe(v);
@@ -198,8 +200,20 @@
 /* The 3D bottle is heavy: load it only when the reader gets near it */
 (function(){
   var b=document.getElementById('bt');if(!b)return;
-  function add(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb||null;document.body.appendChild(s)}
+  function add(src,cb){var s=document.createElement('script');s.fetchPriority='low';s.src=src;s.onload=cb||null;document.body.appendChild(s)}
   function load(){add('three.min.js',function(){add('bottle3d.js')})}
   if(!('IntersectionObserver' in window))return load();
   var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:'900px 0px'});io.observe(b);
 })();
+
+/* Once the page is up, fetch the remaining pictures in order, two at a time, so they are ready before the reader gets there */
+addEventListener('load',function(){
+  if(navigator.connection&&navigator.connection.saveData)return;
+  var list=[].slice.call(document.querySelectorAll('img[loading=lazy]'));
+  function next(){
+    var im=list.shift();if(!im)return;
+    if(im.complete&&im.naturalWidth)return next();
+    im.addEventListener('load',next,{once:true});im.addEventListener('error',next,{once:true});im.loading='eager';
+  }
+  next();next();
+});

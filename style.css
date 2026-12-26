@@ -758,12 +758,10 @@ main>section>* {
 }
 .bt .bt-fb {
   position: absolute;
-  left: 50%;
-  top: 46%;
-  height: auto;
-  transform: translate(-50%,-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 6px;
 }
 .bt.on .bt-fb {
   display: none;
@@ -1665,53 +1663,61 @@ main>section>* {
     row-gap: 0 !important;
     margin-top: 2rem;
   }
+  /* all six topics are visible, three by two; the text sits in the same frame, under its own title */
   .ci-tabs {
-    display: flex;
-    gap: .5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 0 1.1rem;
-    padding: 0 0 .2rem;
-  }
-  .ci-tabs::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    grid-row: 1;
+    gap: 1px;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
   }
   .ci-tabs button {
-    flex: 0 0 auto;
-    border: 1px solid var(--muted,#777);
-    background: none;
-    color: inherit;
+    border: 0;
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--ink);
     font: inherit;
     font-size: .85rem;
-    line-height: 1;
-    border-radius: 99px;
-    padding: .6rem .95rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+    min-height: 3rem;
+    padding: .5rem .25rem;
     cursor: pointer;
-    white-space: nowrap;
   }
   .ci-tabs button[aria-selected="true"] {
     background: var(--ink);
     color: var(--paper);
-    border-color: var(--ink);
   }
   .ci-tabs button:focus-visible {
     outline: 2px solid currentColor;
-    outline-offset: 2px;
+    outline-offset: -5px;
   }
   section.ci-hero .ci-meta.tabs>div:not(.ci-tabs) {
     grid-area: 2/1 !important;
-    display: block !important;
-    padding: 0 !important;
-    border: 0 !important;
+    display: none !important;
+    padding: 1.1rem 1rem 1.3rem !important;
+    border: 1px solid var(--ink) !important;
+    border-top: 0 !important;
+    border-radius: 0 0 10px 10px;
     font-size: .95rem;
     line-height: 1.6;
-    visibility: hidden;
   }
   section.ci-hero .ci-meta.tabs>div:not(.ci-tabs).on {
-    visibility: visible;
+    display: block !important;
   }
   section.ci-hero .ci-meta.tabs>div:not(.ci-tabs)>b {
-    display: none !important;
+    display: block !important;
+    margin: 0 0 .5rem !important;
+    font-size: 1.15rem !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -.01em !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
   }
   section.ci-hero .ci-meta.tabs>.ci-num ul {
     gap: .9rem 1rem;
@@ -2105,9 +2111,6 @@ main>section>* {
   touch-action: pan-y;
   min-height: 30rem;
 }
-#top .label-img {
-  width: 40%;
-}
 #top .door-thanks {
   object-position: 80% 50%;
 }
@@ -2177,4 +2180,48 @@ main>section>* {
   font: 500 15px ui-monospace,Menlo,Consolas,monospace;
   text-anchor: middle;
   dominant-baseline: central;
+}
+
+/* A tiny preview of each photo, shown until the photo arrives */
+img[src="nfw26-opening.jpg"] {
+  background: url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYABAAPwFqrU6rJiQiMAgBYCAJYgAAW+xRc75HQIND0s3AAP7yog5pneTfHGkDAJdHASW4Ymy8LVy1a93ezv+9ubf0uNM9F9aPAH/060zeoCBGb2Nm6COQ29nR+Z9k110vySReQD5qfYHY2wFZFIgA) 50% 50% / cover no-repeat;
+}
+img[src="nfw22-tshirt.jpg"] {
+  background: url(data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwBQCdASoYACQAPulgqE6pJaQiNVv8ASAdCWUAyNQhYYrUJOZp1VZE+iBJI0cGFue4sk114y/kAAD+6PROz9jszxHN+o/a3S4c+D0J7ujP1jzbyfq5TG1oNguYh5MXlHIETzm1Wp6nMUGK+3oN/MdgmLUg7CEYGLi7yAeyS4iGOxaDI9G+5hYDpqqBI0FrOjpoEAwBKbX7Gfg/FSbphf0dhjvCFb/Us8m/SuCgX2r+EgCAAAA=) 50% 40% / cover no-repeat;
+}
+img[src="nfw23-entrance-wide.jpg"] {
+  background: url(data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoYABAAPwFqrE6rJiQiMAgBYCAJZwDE2CHWcPfBUnqAw3mwAP7UuIB9bBi6bmIKuotYjcJEmTfCK3jYIGB53kLOQHeP1RnQN4ShcOcUwToqhIWXJ4oCrSCUkjnFithXIEyZQyFME3W0wc5+ctgxnPaIiC0qIs7/aOAf6eFLTW4Se+MSspI+Y6MSnujHCnEINcBn0JOFJOgAAA==) 50% 50% / cover no-repeat;
+}
+img[src="nfw23-door-thanks.jpg"] {
+  background: url(data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBACdASoYABAAPwForE6rJaQiMAgBYCAJYgDCn8ACCQaaoLJnErEGDNJkAAD+mqGOW/hlTiQ0BTvMXzHWcZO1/v21J2T1CjenfzaNzLC24nhOp+en/QhPFgwfHMIlrTGU/ujamiZD8cWPgHCymOAeeZWWCwHQ6vHPkYqVhvY/7fqVSQXdHn7FTi1x3INVcpK/eU1x8wn68mUIqD/G51Rvlu5blAAA) 80% 50% / cover no-repeat;
+}
+img[src="ci-site-2022-a.jpg"] {
+  background: url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQAwCdASoYABAAPwFqrE8rJaQiMAgBYCAJagC06BQuAJHxKSJgAP7w3/h4O83izdrC0KJoItbukbkNnHagYD8/PTUqdHld1QqmuEiYEJcSQ1a9q8ECkj93wcT6S6dhRo0WFIpmGv4H/ZXsHswFgvHwff76tvJYH65iPG7qecYnGObPk9w8DnvGoRi5CMRzWImb/W345+wNDdp6AAA=) 50% 50% / cover no-repeat;
+}
+img[src="nfw23-door-innovator.jpg"] {
+  background: url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYABAAPwFqrU8rJiQiMAgBYCAJaACdABhwamzivsFks0/gAP26EZP7y9iWQ33fFx5m9iopMkkpWwRfF1Ubysukj3RDNQSdX/WhYXDUpSuB98x0Bc5JZjqVRMa3YidvOal8eed0UfSh7+Q+KKIqwAAA) 60% 40% / cover no-repeat;
+}
+img[src="nfw23-door-pair.jpg"] {
+  background: url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBACdASoYABAAPwFqrE6rJiQiMAgBYCAJQBdgAwXBovdFOupWiQW1a6IAAM4xUd+o/SUCXFrcMUyyh8edMVXso74UX9kzBjdTD+DryGOXCKGYLAoC3QA2+QOxefHDVEUEQbW6Ga5E1jESEAnznoXeXTa5wCWqsK+dmxMsWq+cP6LgGB9T4ejvu3A8eIK9QsBOrygEkowIGoAA) 50% 35% / cover no-repeat;
+}
+img[src="ci-nfm-2024-open.jpg"] {
+  background: url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYABAAPwFqrU8rJaQiMAgBYCAJQAALcij+ZyX2utCBPwAA/uqOnnft5cC1XxoScon2Ao8faSXZmFX1TvY80Sj9gqGMxTIn0zL8UEg+vabU/1XfeV7dbfIvqjLiAAAA) 55% 50% / cover no-repeat;
+}
+img[src="nfw-led-studio.jpg"] {
+  background: url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoYABAAPwFqrE6rJiQiMAgBYCAJYwDA3CHhWqwsKEmoKXcVsjIAAP7xGdIGtfTpEtLyal44PenS+8aH4pfIw9Etj9LB8+OtfvQTIkak8ztrNcQp0ug7m23ALmHHunrd8i2SXUeSZXNvFwDxkGCI4AAA) 50% 50% / cover no-repeat;
+}
+img[src="nfw22-mainstage.jpg"] {
+  background: url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYABAAPwFqrE6rJiQiMAgBYCAJagC06CHf95iaoHT4JAAA/uvk2ogDZ1nXEGWKzlHKhRngvQ+uPZtaDE1zbeLUVQJm2cOeSsBiD0jGK5fq1BR6GQdARuXxqLvs4k96ygA=) 50% 50% / cover no-repeat;
+}
+img[src="nfw23-audience.jpg"] {
+  background: url(data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBACdASoYABAAPwForE6rJaQiMAgBYCAJQAB8sS9VnTukK32FGAob+sAA/t3IDwFnmJZIJtZkLKooktz+HlGzUcKq95j/7uio2C2xXI/KD+Vckhi32pf1J96YoPSs+dpRqo3y0BvLbSrPO3xPP72z2DJ0dYNHYfvxamZVJ5OdnqkfTwyUZjMRPSX//qRUuLPHDl01wmagVg5XzHBcfM9YwAAAAA==) 50% 50% / cover no-repeat;
+}
+img[src="nfw24-team.jpg"] {
+  background: url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoYABAAPwForE6rJaQiMAgBYCAJQBYdhD4b95Lm+gJUT1CvzjgAAP7wyRubj25fHnXOD2+ACHzCJ8qHmGLaDUqkpovPX7t8G/NY8DxUkEMj+wteQj1AbQD0S99/eHQGoJeWEhQd5AcTeUOgzoeQtWYfjt2bsSJrjBQblrqZXIsrYF5u4RLQ1SpdWnDMSYsAjHYPOEEAAAA=) 50% 50% / cover no-repeat;
+}
+img[src="nfw25-globe.jpg"] {
+  background: url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAwBACdASoYAA8APwForE6rJaQiMAgBYCAJagCdAB+MiONVHz3Y7qdFI+AA8qd6Za6bjVjO+zFsZAmlfreaoNP+TUSKriJ2Umf3Jzdk2jCx90rTdiRH5HV96tqNVgCqKZSznGGwMx05/zvHrk4k76PdgMISZr9KF/y+YOXz70fCytZvofVydh2aogAAAA==) 50% 50% / cover no-repeat;
+}
+img[src="nfw26-hall.jpg"] {
+  background: url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYABAAPwForE6rJaQiMAgBYCAJZwDA3BujptDVzqD1NR5cAAD+8N+negiu+a53tEv3boIzWW3WXMiHhURJH9t16h49NsQTBhFZXgyg6ZZOKCFTY3rKYBAGpjNZtrfpBg9KWTK20b8CRzbArchDE7xPEwuh1guAAAA=) 50% 50% / cover no-repeat;
 }
