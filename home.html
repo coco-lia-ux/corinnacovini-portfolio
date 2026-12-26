@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corinna Covini, coming soon</title>
+<meta name="description" content="The rest of Corinna Covini's website is still hatching.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Chivo;font-weight:300;font-display:swap;src:url(fonts/chivo-300.woff2) format('woff2')}
+@font-face{font-family:Chivo;font-weight:400;font-display:swap;src:url(fonts/chivo-400.woff2) format('woff2')}
+/* Layout: site header on top, headline, then the scene standing on one ground line */
+:root{--dk:#111;--hen:#efa7a4;--wing:#e28d8b;--marks:#fff3ee;--comb:#c9584f;--boot:#f7c948;--beak:#e9b863;--egg:#a8d5e8;--paper:#fff;--ink:#111;--muted:#6b6b6b;--rule:#e2e2e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Chivo,"Helvetica Neue",Arial,sans-serif;font-weight:400;display:flex;flex-direction:column;overflow-x:hidden}
+.text{padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:clamp(.8rem,1.6vw,1.1rem) clamp(1.2rem,3vw,2.5rem);border-bottom:1px solid var(--rule)}
+.name{font-size:clamp(1.6rem,4.2vw,3.6rem);line-height:.92;font-weight:300;letter-spacing:-.045em;white-space:nowrap;text-decoration:none}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+header nav{font-size:.95rem;line-height:1.6;letter-spacing:.01rem}
+header nav a{text-decoration:none}
+@media (max-width:860px){.name{font-size:min(5.4vw,1.6rem)}header nav{font-size:.8rem}}
+header nav a:hover{text-decoration:underline}
+main{flex:1;display:flex;flex-direction:column;min-height:0}
+.text{padding-top:clamp(2rem,7vh,5rem);text-align:center}
+h1{margin:0;font-weight:300;font-size:clamp(2.1rem,7vw,5rem);line-height:1.05;letter-spacing:-.04em;min-height:1.05em;transition:opacity .22s}
+h1.off{opacity:0}
+.text a{white-space:nowrap}
+.text p{margin:1rem auto 0;max-width:34ch;color:var(--muted);font-size:.95rem;line-height:1.55;text-wrap:balance}
+.stage{flex:1;min-height:270px;position:relative}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.p{fill:var(--paper)}
+.k{fill:var(--ink);stroke:none}
+.solid{fill:var(--hen);stroke:var(--dk);stroke-width:3;stroke-linejoin:round}
+.w{fill:none;stroke:var(--marks);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.y{fill:var(--boot);stroke:var(--dk);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.d{fill:none;stroke:var(--dk);stroke-width:2.2;stroke-linecap:round}
+.r{fill:var(--comb);stroke:var(--dk);stroke-width:2.5;stroke-linejoin:round}
+.straw{fill:none;stroke:var(--ink);stroke-linecap:round}
+</style>
+</head>
+<body>
+<header><a class="name" href="/home" aria-current="page">Corinna Covini</a><nav aria-label="Main"><a href="/">Samples</a></nav></header>
+<main>
+  <div class="text">
+    <h1 id="say" aria-label="Egg in progress. Coming soon.">Hatching a masterpiece</h1>
+    <p>The rest of my website is still hatching. In the meantime, see <a href="/">my work for Nordic Fintech Week</a>.</p>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="svg" role="img" aria-label="Animation: a pink hen in yellow work boots walks in from the right, sits in a nest, lays an egg and walks away">
+      <path id="ground" class="l" style="stroke-width:1.5"/>
+      <g id="back"></g>
+      <g id="eggs"></g>
+      <g id="hen">
+        <path id="legB" class="l" style="stroke-width:5;stroke:var(--beak)"/><g id="bootB"><path class="y" d="M-21-2C-23-12-16-17-6-19L-5-30H12V-2Z"/><path class="d" d="M-22-1H13" style="stroke-width:4"/><path class="d" d="M-8-13l7 3M-5-20l7 3"/></g>
+        <path id="legA" class="l" style="stroke-width:5;stroke:var(--beak)"/><g id="bootA"><path class="y" d="M-21-2C-23-12-16-17-6-19L-5-30H12V-2Z"/><path class="d" d="M-22-1H13" style="stroke-width:4"/><path class="d" d="M-8-13l7 3M-5-20l7 3"/></g>
+        <g id="torso">
+          <path id="comb" class="r"/><path id="wattle" class="r"/>
+          <path id="body" class="solid"/>
+          <path class="w" d="M58-128C60-142 64-150 68-156M74-124C80-134 86-139 91-142M80-112C88-116 94-118 98-119"/>
+          <path class="w" d="M-60-108q5 5.5 10 0M-40-108q5 5.5 10 0M-64-94q5 5.5 10 0M-44-94q5 5.5 10 0M-60-80q5 5.5 10 0M-40-80q5 5.5 10 0M-50-66q5 5.5 10 0M-24-54q5 5.5 10 0M-4-54q5 5.5 10 0M16-54q5 5.5 10 0M-34-122q5 5 10 0"/>
+          <path id="beak" class="y" style="fill:var(--beak)"/>
+          <circle id="white" r="6.5" style="fill:#fff"/><circle id="eye" r="3" style="fill:#111"/><path id="lid" class="w"/>
+          <g id="wing"><path class="solid" style="fill:var(--wing);stroke-width:2.6" d="M-28-88C-31-107-8-115 14-112C34-110 52-106 64-99C71-95 68-86 59-87C63-79 56-73 47-76C49-68 41-63 32-67C31-59 21-57 14-62C-6-57-26-68-28-88Z"/><path class="w" style="stroke-width:2.3" d="M57-88C44-88 32-92 22-97M45-77C34-78 22-83 13-88M30-68C21-70 11-75 4-80M-19-90q5 6 10 0M-8-101q5 6 10 0M-14-78q5 6 10 0"/></g>
+        </g>
+      </g>
+      <g id="front"></g>
+    </svg>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+  var stage=$('stage'),svg=$('svg'),hen=$('hen'),say=$('say'),W=900,H=330,S=44;
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Scene units: nest at x 0, ground at y 0, one unit is about one pixel on a phone */
+  function size(){
+    var r=stage.getBoundingClientRect();if(!r.height)return;
+    H=Math.min(330,Math.max(255,r.height));W=H*r.width/r.height;
+    if(W<360){W=360;H=W*r.height/r.width}
+    svg.setAttribute('viewBox',[-W/2,-Math.min(H-30,Math.max(240,H*.6)),W,H].join(' '));
+    $('ground').setAttribute('d','M'+(-W/2)+' 1H'+W/2);
+  }
+  addEventListener('resize',size);size();
+
+  /* The nest: straw drawn from a fixed seed, so it is always the same nest */
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  function add(g,d,w,c){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',c||'straw');if(w)p.style.strokeWidth=w;$(g).appendChild(p);return p}
+  add('back','M-92-46C-60-64 60-64 92-46C60-34-60-34-92-46Z',3,'l p');
+  add('front','M-94-47C-60-32 60-32 94-47C92-16 62 0 40 0H-40C-62 0-92-16-94-47Z',0,'p');
+  for(var i=0;i<34;i++){
+    var t=i/33,y=-43+t*30,w=94-Math.pow(t,2.2)*44,a=-w+rnd()*w*.9,b=a+w*(.55+rnd()*.7);b=Math.min(b,w+4);
+    add('front','M'+a.toFixed(1)+' '+(y+rnd()*5-(Math.abs(a)/w)*4).toFixed(1)+'Q'+((a+b)/2).toFixed(1)+' '+(y+9+rnd()*7).toFixed(1)+' '+b.toFixed(1)+' '+(y+rnd()*5-(Math.abs(b)/w)*4).toFixed(1),1.3+rnd()*1.5);
+  }
+  [[-90,-46,-112,-56],[-88,-38,-108,-32],[-84,-28,-102,-14],[90,-46,114,-60],[88,-36,110,-34],[84,-24,104,-10],[-60,-46,-74,-62],[66,-46,80,-60]].forEach(function(s,i){
+    /* loose straws: bent blades that start inside the weave and thin out to the tip, each with a shorter one beside it */
+    var dx=s[2]-s[0],dy=s[3]-s[1],bx=s[0]-dx*1.1,by=s[1]-dy*1.1;
+    function blade(tx,ty,bend,h){
+      var lx=tx-bx,ly=ty-by,L=Math.sqrt(lx*lx+ly*ly),nx=-ly/L*h,ny=lx/L*h,cx=(bx+tx)/2,cy=(by+ty)/2-bend;
+      add('front','M'+(bx+nx).toFixed(1)+' '+(by+ny).toFixed(1)+'Q'+(cx+nx).toFixed(1)+' '+(cy+ny).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+'Q'+(cx-nx).toFixed(1)+' '+(cy-ny).toFixed(1)+' '+(bx-nx).toFixed(1)+' '+(by-ny).toFixed(1)+'Z',0,'k');
+    }
+    blade(s[2],s[3],8+i%3*3,1.7);
+    blade(s[2]-dx*.4,s[3]+7+i%2*3,6+i%3*2,1.2);
+  });
+
+  /* Eggs stay in the nest: up to three, then a fresh start */
+  var spots=[[0,-52,0],[-34,-49,-12],[34,-49,11]],eggs=spots.map(function(s){
+    var p=add('eggs','M0-25C12-25 18-6 18 3C18 14 10 20 0 20C-10 20-18 14-18 3C-18-6-12-25 0-25Z',3,'l');p.style.fill='var(--egg)';p.style.stroke='var(--dk)';
+    p.setAttribute('transform','translate('+s[0]+' '+s[1]+') rotate('+s[2]+')');p.style.opacity=0;p.style.transition='opacity .4s';return p});
+
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function clamp(t){return Math.max(0,Math.min(1,t))}
+  function f(n){return n.toFixed(1)}
+
+  /* One drawing of the hen. x,y feet; low = how far she has crouched; hx,hy head; amp = how much she walks */
+  function draw(o){
+    hen.setAttribute('transform','translate('+f(o.x)+' '+f(o.y)+')');
+    var X=-52+o.hx,Y=-148+o.hy,low=o.low,g=.42*Math.max(0,-104-Y),jump=(o.flap||0)*.3;
+    $('torso').setAttribute('transform','translate('+f(o.sx||0)+' '+f(low+(o.bob||0))+') rotate('+f(o.tilt||0)+' 0 -80)');
+    $('body').setAttribute('d','M'+f(X)+' '+f(Y-17)+'C'+f(X+24)+' '+f(Y-17)+' '+f(X+30)+' -133 -6 -124C10 -115 26 -118 40 -126C44 -150 58 -172 70 -166C79 -161 75 -149 72 -142C84 -156 100 -154 100 -144C100 -135 92 -131 87 -128C100 -132 110 -124 106 -115C101 -104 88 -104 82 -100C78 -70 58 -44 14 -42C-36 -40 -72 -64 -72 -98C-72 '+f(-98-g)+' '+f(X-17)+' '+f(Y+6+g)+' '+f(X-16)+' '+f(Y+6)+'C'+f(X-19)+' '+f(Y-8)+' '+f(X-12)+' '+f(Y-17)+' '+f(X)+' '+f(Y-17)+'Z');
+    $('wattle').setAttribute('d','M'+f(X-14)+' '+f(Y+6)+'q-9 5-6 14q5 6 10-1q2-6 1-13Z');
+    $('beak').setAttribute('d','M'+f(X-15)+' '+f(Y-5)+'L'+f(X-32)+' '+f(Y+2)+'L'+f(X-14)+' '+f(Y+7)+'Z');
+    ['white','eye'].forEach(function(id){$(id).setAttribute('transform','translate('+f(X-4-(id==='eye'?1.5:0))+' '+f(Y)+')');$(id).style.opacity=o.shut?0:1});
+    $('lid').setAttribute('d',o.shut?'M'+f(X-10)+' '+f(Y)+'q5 5 10 0':'');
+    $('comb').setAttribute('d','M'+f(X-14)+' '+f(Y-8)+'C'+f(X-24)+' '+f(Y-24)+' '+f(X-13)+' '+f(Y-34)+' '+f(X-7)+' '+f(Y-24)+'C'+f(X-7)+' '+f(Y-42-jump)+' '+f(X+9)+' '+f(Y-42-jump)+' '+f(X+8)+' '+f(Y-24)+'C'+f(X+16)+' '+f(Y-33)+' '+f(X+26)+' '+f(Y-22)+' '+f(X+15)+' '+f(Y-6)+'Z');
+    $('wing').setAttribute('transform','rotate('+f(-(o.flap||0))+' -14 -98)');
+    ['A','B'].forEach(function(id,i){
+      var p=(o.phase+i*.5)%1,fx,up,rot=0;
+      if(p<.5){fx=-S/2+S*p*2;up=0}else{var q=(p-.5)*2;fx=S/2-S*ease(q);up=Math.sin(Math.PI*q)*13;rot=-20*Math.sin(2*Math.PI*q)}
+      fx*=o.amp;up*=o.amp;rot*=o.amp;up+=(o.tuck||0);
+      var hx=i?20:-10,hy=-50+low+(o.bob||0),x=hx+fx,y=-up;
+      $('boot'+id).setAttribute('transform','translate('+f(x)+' '+f(y)+') rotate('+f(rot)+')');
+      $('leg'+id).setAttribute('d','M'+f(hx)+' '+f(hy)+'L'+f(x+3)+' '+f(y-26));
+    });
+  }
+
+  var words={walk:'Hatching a masterpiece',sit:'Egg in progress',done:'Coming soon'},now='walk',wt;
+  function tell(k){if(k===now)return;now=k;say.classList.add('off');clearTimeout(wt);wt=setTimeout(function(){say.textContent=words[k];say.classList.remove('off')},still?0:200)}
+
+  var EDGE=124,NEST=-24,DOWN=38;
+  /* Walking: feet stay put on the ground and the head holds still, then darts forward */
+  function walk(x,dist,amp){
+    var ph=dist/(2*S),q=(ph*2)%1,h=q<.38?7-14*ease(q/.38):-7+14*(q-.38)/.62;
+    return{x:x,y:0,low:0,hx:h*amp,hy:Math.abs(h)*-.15*amp,phase:ph,amp:amp,bob:-Math.abs(Math.sin(ph*2*Math.PI))*3*amp}
+  }
+  function scene(t,n){
+    var v=Math.max(95,W/7.5),from=W/2+(n?110:20),to=-W/2-120,d,o;
+    d=(from-EDGE)/v;var laid=d+5.15;eggs.forEach(function(e,i){e.style.opacity=i<n%3||(i===n%3&&t>=laid)?1:0});
+    if(t<d){tell('walk');return walk(from-v*t,v*t,clamp((d-t)*5))}t-=d;
+    var base={x:EDGE,y:0,low:0,hx:0,hy:0,phase:.25,amp:0};
+    function put(p){for(var k in p)base[k]=p[k];return base}
+    if(t<.8){var k=Math.sin(Math.PI*clamp(t/.8));return put({hx:-10*k,hy:24*k})}t-=.8;                       /* looks into the nest */
+    if(t<.55){var j=t/.55;return put({x:EDGE*(1-j),y:NEST*j-Math.sin(Math.PI*j)*52,flap:Math.abs(Math.sin(j*Math.PI*3))*38,tuck:Math.sin(Math.PI*j)*14})}t-=.55;
+    tell(t<5.2?'sit':'done');
+    if(t<.9){var s=ease(t/.9);return put({x:0,y:NEST,low:DOWN*s,sx:Math.sin(t*22)*4*(1-t/.9),hx:4*s,hy:12*s})}t-=.9;   /* wriggles down */
+    if(t<3.4){                                                                                                   /* concentrates */
+      var c=t>1.5&&t<2.9,z=c?(t-1.5)/1.4:t>=2.9?Math.max(0,1-(t-2.9)/.2):0,pop=t>=2.9?Math.sin(Math.PI*(t-2.9)/.5):0;
+      return put({x:0,y:NEST,low:DOWN+z*3-pop*16,sx:c?Math.sin(t*60)*1.8*z:0,hx:4,hy:12+Math.sin(t*2.4)*2*clamp((3.4-t)*3)+z*8-pop*22,shut:c||(t>.7&&t<.85),flap:pop*30})
+    }t-=3.4;
+    if(t<.6){var u=ease(t/.6);return put({x:0,y:NEST,low:DOWN*(1-u),hx:4-4*u,hy:12-12*u})}t-=.6;
+    if(t<1.3){var l=Math.sin(Math.PI*clamp(t/1.3));return put({x:0,y:NEST,hx:8*l,hy:-6*l,tilt:-3*l,shut:t>.5&&t<.95})}t-=1.3; /* proud */
+    if(t<.55){var m=t/.55;return put({x:-EDGE*m,y:NEST*(1-m)-Math.sin(Math.PI*m)*44,flap:Math.abs(Math.sin(m*Math.PI*3))*38,tuck:Math.sin(Math.PI*m)*14})}t-=.55;
+    if(t<.35)return put({x:-EDGE});t-=.35;
+    d=(-EDGE-to)/v;
+    if(t<d)return walk(-EDGE-v*t,v*t+S/2,clamp(t*5));t-=d;
+    return t<1.6?put({x:to}):null;
+  }
+
+  var n=0,t=0,last=0;
+  function step(dt){
+    var o=scene(t,n);
+    if(!o){n++;t=0;o=scene(0,n)}
+    draw(o);t+=dt;
+  }
+  if(still){tell('sit');draw({x:0,y:NEST,low:DOWN,hx:4,hy:12,phase:.25,amp:0});return}
+  step(0);
+  requestAnimationFrame(function go(ts){if(last>=0){step(Math.min(.05,last?(ts-last)/1000:0));last=ts;requestAnimationFrame(go)}});
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
