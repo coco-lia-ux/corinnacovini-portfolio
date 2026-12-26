@@ -153,6 +153,20 @@
     var restart=function(){clearInterval(tm);if(rm||rc.id==='rc2')return;tm=setInterval(function(){if(!hov&&vis&&!document.hidden){a=(a+1)%n;draw()}},3400)};
     for(var i=0;i<n;i++)(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show item '+(i+1));b.addEventListener('click',function(){go(i)});dots.appendChild(b)})(i);
     ks.forEach(function(k,i){k.addEventListener('click',function(){if(i!==a)go(i)});k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i!==a)go(i)}})});
+    /* swipe: the photos follow the finger, then settle on the next or previous one */
+    var x0=null,y0=0,dx=0,moved=0;
+    rc.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||!e.isPrimary)return;x0=e.clientX;y0=e.clientY;dx=0;moved=0});
+    rc.addEventListener('pointermove',function(e){
+      if(x0===null||!e.isPrimary)return;dx=e.clientX-x0;
+      if(!rc.classList.contains('drag')){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-y0))return;rc.classList.add('drag');try{rc.setPointerCapture(e.pointerId)}catch(_){}}
+      rc.style.setProperty('--dx',dx+'px');
+    });
+    var end=function(e){
+      if(x0===null)return;var on=rc.classList.contains('drag');x0=null;rc.classList.remove('drag');rc.style.removeProperty('--dx');
+      if(on){moved=Date.now();if(e.type==='pointerup'&&Math.abs(dx)>36)go(a+(dx<0?1:-1))}
+    };
+    rc.addEventListener('pointerup',end);rc.addEventListener('pointercancel',end);
+    rc.addEventListener('click',function(e){if(Date.now()-moved<400){e.preventDefault();e.stopPropagation()}},true);
     rc.addEventListener('mouseenter',function(){hov=true});rc.addEventListener('mouseleave',function(){hov=false});
     rc.addEventListener('focusin',function(){hov=true});rc.addEventListener('focusout',function(){hov=false});
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(rc);else vis=true;

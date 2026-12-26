@@ -2256,3 +2256,27 @@ img[src="nfw26-hall.jpg"] {
     column-gap: calc(100cqw/23);
   }
 }
+
+/* Photo carousel: swipe sideways with a finger, scroll the page up and down as usual */
+.rc {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rc .k {
+  translate: var(--dx,0) 0;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1),translate .55s cubic-bezier(.2,.8,.2,1),opacity .55s cubic-bezier(.2,.8,.2,1),filter .55s cubic-bezier(.2,.8,.2,1);
+}
+.rc .k img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+.rc.drag .k {
+  transition: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .rc .k {
+    transition: none;
+  }
+}
