@@ -2257,3 +2257,48 @@ img[src="nfw26-hall.jpg"] {
     transition: none;
   }
 }
+
+/* Safari gives no height to a tile that holds only positioned content, so a spacer keeps the proportions */
+#top .lany, #top .mag, #top .led {
+  aspect-ratio: auto !important;
+}
+.lany>img, .mag>img, .led>img {
+  position: absolute;
+  inset: 0;
+}
+.lany::before, .mag::before, .led::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%;
+}
+.mag::before {
+  padding-top: 66.667%;
+}
+.led::before {
+  padding-top: 66.65%;
+}
+@media (max-width:860px) {
+  .lany::before {
+    padding-top: 125%;
+  }
+}
+@media (max-width:860px) {
+  /* the frame of the facts block is enough on a phone */
+  section.ci-hero .ci-meta.tabs {
+    border-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* Print examples: one per line on a wide screen, running text on a phone */
+@media (min-width:861px) {
+  .press-ex span {
+    display: block;
+  }
+}
+@media (max-width:860px) {
+  #top .press-title {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
