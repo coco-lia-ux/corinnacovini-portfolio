@@ -15,7 +15,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:100%}
+body{min-height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Chivo,"Helvetica Neue",Arial,sans-serif;font-weight:400;display:flex;flex-direction:column;overflow-x:hidden}
 .text{padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:clamp(.8rem,1.6vw,1.1rem) clamp(1.2rem,3vw,2.5rem);border-bottom:1px solid var(--rule)}
@@ -43,6 +44,12 @@ h1.off{opacity:0}
 .d{fill:none;stroke:var(--dk);stroke-width:2.2;stroke-linecap:round}
 .r{fill:var(--comb);stroke:var(--dk);stroke-width:2.5;stroke-linejoin:round}
 .straw{fill:none;stroke:var(--ink);stroke-linecap:round}
+/* Closing: same as on the project page */
+.contact{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 clamp(1.2rem,3vw,2.5rem);padding:1.4rem 0 calc(1.8rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ink)}
+.contact a{text-decoration:none;font-weight:300;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.3;letter-spacing:-.03em}
+.contact svg{width:.62em;height:.62em;margin-left:.28em;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.contact a:hover svg{transform:translate(.08em,-.08em)}
+.contact p{margin:0;font-weight:300;color:var(--muted);font-size:.8rem;letter-spacing:.01rem}
 </style>
 </head>
 <body>
@@ -74,6 +81,10 @@ h1.off{opacity:0}
     </svg>
   </div>
 </main>
+<footer class="contact">
+  <a href="https://www.linkedin.com/in/corinna-covini/" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+  <p>© 2026 Corinna Covini.</p>
+</footer>
 
 <script>
 (function(){
