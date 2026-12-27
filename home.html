@@ -11,9 +11,9 @@
 @font-face{font-family:Chivo;font-weight:300;font-display:swap;src:url(fonts/chivo-300.woff2) format('woff2')}
 @font-face{font-family:Chivo;font-weight:400;font-display:swap;src:url(fonts/chivo-400.woff2) format('woff2')}
 /* Layout: site header on top, headline, then the scene standing on one ground line */
-:root{--dk:#111;--hen:#efa7a4;--wing:#e28d8b;--marks:#fff3ee;--comb:#c9584f;--boot:#f7c948;--beak:#e9b863;--egg:#a8d5e8;--paper:#fff;--ink:#111;--muted:#6b6b6b;--rule:#e2e2e2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0e0e0e;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}
+:root{--hen:#f0c4bf;--egg:#cfe0e4;--straw:#ecd9b0;--deep:#d3b67e;--paper:#fff;--ink:#111;--muted:#6b6b6b;--rule:#e2e2e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0e0e0e;--hen:#a8625e;--egg:#4f7f8f;--straw:#7d6335;--deep:#574420;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0e0e0e;--hen:#a8625e;--egg:#4f7f8f;--straw:#7d6335;--deep:#574420;--ink:#f4f4f4;--muted:#9a9a9a;--rule:#2b2b2b;color-scheme:dark}
 *{box-sizing:border-box}
 html{height:100%}
 body{min-height:100%}
@@ -35,15 +35,10 @@ h1.off{opacity:0}
 .text p{margin:1rem auto 0;max-width:34ch;color:var(--muted);font-size:.95rem;line-height:1.55;text-wrap:balance}
 .stage{flex:1;min-height:270px;position:relative}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.l{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.p{fill:var(--paper)}
-.k{fill:var(--ink);stroke:none}
-.solid{fill:var(--hen);stroke:var(--dk);stroke-width:3;stroke-linejoin:round}
-.w{fill:none;stroke:var(--marks);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.y{fill:var(--boot);stroke:var(--dk);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.d{fill:none;stroke:var(--dk);stroke-width:2.2;stroke-linecap:round}
-.r{fill:var(--comb);stroke:var(--dk);stroke-width:2.5;stroke-linejoin:round}
-.straw{fill:none;stroke:var(--ink);stroke-linecap:round}
+/* Ink, paper and the offset colours of the drawing */
+.i{fill:var(--ink)}.w,.wo{fill:var(--paper)}.wo{stroke:var(--paper);stroke-width:5}.p{fill:var(--hen)}.e{fill:var(--egg)}
+.s,.so{fill:var(--straw)}.so{stroke:var(--straw);stroke-width:9;stroke-linejoin:round}.d{fill:var(--deep)}
+.c{fill:none;stroke:var(--ink);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
 /* Closing: same as on the project page */
 .contact{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 clamp(1.2rem,3vw,2.5rem);padding:1.4rem 0 calc(1.8rem + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ink)}
 .contact a{text-decoration:none;font-weight:300;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.3;letter-spacing:-.03em}
@@ -60,24 +55,8 @@ h1.off{opacity:0}
     <p>The rest of my website is still hatching. In the meantime, see <a href="/">my work for Nordic Fintech Week</a>.</p>
   </div>
   <div class="stage" id="stage">
-    <svg id="svg" role="img" aria-label="Animation: a pink hen in yellow work boots walks in from the right, sits in a nest, lays an egg and walks away">
-      <path id="ground" class="l" style="stroke-width:1.5"/>
-      <g id="back"></g>
-      <g id="eggs"></g>
-      <g id="hen">
-        <path id="legB" class="l" style="stroke-width:5;stroke:var(--beak)"/><g id="bootB"><path class="y" d="M-21-2C-23-12-16-17-6-19L-5-30H12V-2Z"/><path class="d" d="M-22-1H13" style="stroke-width:4"/><path class="d" d="M-8-13l7 3M-5-20l7 3"/></g>
-        <path id="legA" class="l" style="stroke-width:5;stroke:var(--beak)"/><g id="bootA"><path class="y" d="M-21-2C-23-12-16-17-6-19L-5-30H12V-2Z"/><path class="d" d="M-22-1H13" style="stroke-width:4"/><path class="d" d="M-8-13l7 3M-5-20l7 3"/></g>
-        <g id="torso">
-          <path id="comb" class="r"/><path id="wattle" class="r"/>
-          <path id="body" class="solid"/>
-          <path class="w" d="M58-128C60-142 64-150 68-156M74-124C80-134 86-139 91-142M80-112C88-116 94-118 98-119"/>
-          <path class="w" d="M-60-108q5 5.5 10 0M-40-108q5 5.5 10 0M-64-94q5 5.5 10 0M-44-94q5 5.5 10 0M-60-80q5 5.5 10 0M-40-80q5 5.5 10 0M-50-66q5 5.5 10 0M-24-54q5 5.5 10 0M-4-54q5 5.5 10 0M16-54q5 5.5 10 0M-34-122q5 5 10 0"/>
-          <path id="beak" class="y" style="fill:var(--beak)"/>
-          <circle id="white" r="6.5" style="fill:#fff"/><circle id="eye" r="3" style="fill:#111"/><path id="lid" class="w"/>
-          <g id="wing"><path class="solid" style="fill:var(--wing);stroke-width:2.6" d="M-28-88C-31-107-8-115 14-112C34-110 52-106 64-99C71-95 68-86 59-87C63-79 56-73 47-76C49-68 41-63 32-67C31-59 21-57 14-62C-6-57-26-68-28-88Z"/><path class="w" style="stroke-width:2.3" d="M57-88C44-88 32-92 22-97M45-77C34-78 22-83 13-88M30-68C21-70 11-75 4-80M-19-90q5 6 10 0M-8-101q5 6 10 0M-14-78q5 6 10 0"/></g>
-        </g>
-      </g>
-      <g id="front"></g>
+    <svg id="svg" role="img" aria-label="Animation: a pink hen drawn in ink walks in from the right, stops to look at you, hops into her nest, lays a blue egg and walks away">
+      <g id="back"></g><g id="eggs"></g><g id="hen"></g><g id="front"></g>
     </svg>
   </div>
 </main>
@@ -89,111 +68,148 @@ h1.off{opacity:0}
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
-  var stage=$('stage'),svg=$('svg'),hen=$('hen'),say=$('say'),W=900,H=330,S=44;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var stage=$('stage'),svg=$('svg'),say=$('say'),W=1.22,memo={},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var INK='i',PK='p',WHITE='w',STRAW='s',DEEP='d';
 
-  /* Scene units: nest at x 0, ground at y 0, one unit is about one pixel on a phone */
-  function size(){
-    var r=stage.getBoundingClientRect();if(!r.height)return;
-    H=Math.min(330,Math.max(255,r.height));W=H*r.width/r.height;
-    if(W<360){W=360;H=W*r.height/r.width}
-    svg.setAttribute('viewBox',[-W/2,-Math.min(H-30,Math.max(240,H*.6)),W,H].join(' '));
-    $('ground').setAttribute('d','M'+(-W/2)+' 1H'+W/2);
-  }
-  addEventListener('resize',size);size();
+  /* Drawing: every line is a filled brush stroke. Paths are kept and reused from frame to frame */
+  var layer;function on(id){layer=$(id);layer.pool=layer.pool||[];layer.used=0}
+  function end(){for(var i=layer.used;i<layer.pool.length;i++)if(layer.pool[i].d){layer.pool[i].el.setAttribute('d','');layer.pool[i].d=''}}
+  function mk(d,c,T){var q=layer.pool[layer.used++];if(!q){q={el:document.createElementNS(NS,'path')};layer.appendChild(q.el);layer.pool.push(q)}
+    T=T||'';if(q.d!==d){q.el.setAttribute('d',d);q.d=d}if(q.c!==c){q.el.setAttribute('class',c);q.c=c}if(q.T!==T){q.el.setAttribute('transform',T);q.T=T}}
+  var probe=document.createElementNS(NS,'path');
+  /* thin where it lands, full in the middle, thin where it lifts. f = how much of it is drawn, bl = which ends stay full */
+  function poly(d,w,f,bl){var h=0,i;for(i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%9973;var k=.35+h/9973*.3,ex=Math.log(.5)/Math.log(k);probe.setAttribute('d',d);
+    var L=probe.getTotalLength(),n=Math.max(12,L/2|0),a=[],b=[],P=[];for(i=0;i<=n;i++)P.push(probe.getPointAtLength(L*f*i/n));
+    for(i=0;i<=n;i++){var p=P[i],q=P[Math.min(n,i+1)],r=P[Math.max(0,i-1)],x=q.x-r.x,y=q.y-r.y,l=Math.hypot(x,y)||1,v=i/n,
+      e=w/2*(bl==4?1:(bl&1)&&v<k?.62+.38*Math.pow(v/k,1.3):(bl&2)&&v>=k?.62+.38*Math.pow((1-v)/(1-k),1.3):.16+.84*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(v,ex))),.75));
+      a.push([p.x-y/l*e,p.y+x/l*e]);b.unshift([p.x+y/l*e,p.y-x/l*e])}
+    return a.concat(b)}
+  function str(A,bend){for(var s='M',i=0;i<A.length;i++){var p=bend?pt(A[i][0],A[i][1]):A[i];s+=(i?'L':'')+Math.round(p[0]*10)/10+' '+Math.round(p[1]*10)/10}return s+'Z'}
+  /* the neck follows the head, the tail follows the rump: points move by how close they are */
+  var BEND=null;function s1(x){x=cl(x);return x*x*(3-2*x)}
+  function pt(x,y){if(!BEND)return[x,y];var h=s1((-y-86)/54)*s1((-x-4)/60),q=s1((x-34)/60)*s1((-y-50)/70);return[x+BEND.hx*h+BEND.tail*.25*q,y+BEND.hy*h-BEND.tail*q]}
+  function warp(d){return BEND?d.replace(/(-?[\d.]+) ?(-?[\d.]+)/g,function(_,x,y){var p=pt(+x,+y);return p[0].toFixed(1)+' '+p[1].toFixed(1)}):d}
+  function br(d,w,T,f,live,bl){w*=W;if(f===undefined)f=1;if(f<=0)return;var key=d+w+'/'+bl;if(f<1||live)return mk(str(poly(d,w,f,bl),!live),INK,T);
+    var m=memo[key]||(memo[key]={A:poly(d,w,1,bl)});mk(BEND?str(m.A,1):m.s||(m.s=str(m.A)),INK,T)}
+function cl(x){return x<0?0:x>1?1:x}
+function sm(a,b,t){t=cl((t-a)/(b-a));return t*t*(3-2*t)}
+function mix(a,b,u){return a+(b-a)*u}
+function tick(i,s){return ((Math.sin(i*12.9+s)*43758.5)%1+1)%1}
+function place(o,lag){return 'translate('+(o.x+(o.dx||0)+(lag||0))+' '+(o.y-22+(o.low||0))+') rotate('+(o.rot||0)+' '+(o.px||0)+' -20) translate(0 21) scale('+(o.sx||1)+' '+(o.sy||1)+') translate(0 -21)'}
+/* a leg with two bones: the joint always bends backwards, toes spread on the ground and fold in the air */
+function leg(B,l,lo){var hx=l.h,hy=-15+lo,L1=25,L2=28,dx=l.x-hx,dy=l.y-hy,D=Math.hypot(dx,dy),d=Math.max(12,Math.min(L1+L2-.6,D)),ux=dx/(D||1),uy=dy/(D||1),A=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-A*A));
+ var kx=hx+ux*A+uy*h,ky=hy+uy*A-ux*h,fx=hx+ux*d,fy=hy+uy*d,n=function(v){return v.toFixed(1)},c=Math.cos(l.r),z=Math.sin(l.r);
+ B('M'+n(hx)+' '+n(hy)+'C'+n(mix(hx,kx,.4)-1)+' '+n(mix(hy,ky,.4))+' '+n(mix(hx,kx,.8))+' '+n(mix(hy,ky,.75))+' '+n(kx)+' '+n(ky),4.6);
+ B('M'+n(kx+.6)+' '+n(ky-1.4)+'C'+n(mix(kx,fx,.3)-.8)+' '+n(mix(ky,fy,.3))+' '+n(mix(kx,fx,.7)-.6)+' '+n(mix(ky,fy,.7))+' '+n(fx)+' '+n(fy),3.8);
+ [[-19,1,-9,13],[-12,7.5,-4,14.5],[10,2.5,3,8]].forEach(function(q){var x=mix(q[0],q[2],l.c),y=mix(q[1],q[3],l.c);B('M'+n(fx)+' '+n(fy)+'q'+n((x*c-y*z)*.5-y*.08*l.c)+' '+n((x*z+y*c)*.5-1.2)+' '+n(x*c-y*z)+' '+n(x*z+y*c),3.2)})}
+var SIDE='M-93-158C-85-167-76-161-69-147C-55-119-18-115 22-118C54-122 80-132 101-146C116-150 121-134 116-106C108-58 78-17 24-13C-30-9-70-32-82-70C-88-92-91-114-96-136C-99-147-98-153-93-158Z';
+/* the head is a small 3D model: every feature has an angle around the skull and is projected as she turns.
+   yaw 0 = profile, 1 = facing the reader */
+function head(o,T){var y=o.yaw||0,a=(1-y)*Math.PI/2,sn=Math.sin(a),cs=Math.cos(a),g=cl(y),keep=BEND;
+ var H=T+' translate('+keep.hx+' '+keep.hy+') rotate('+(o.tilt||0)+' -85 -140)',cx=-85-1.6*g,n=function(v){return v.toFixed(2)},Q=function(d,w,f){br(d,w*.86/1,H,f,1)};
+ /* comb: a thin crest along the skull, so it narrows when seen from the front */
+ var k=mix(1,.58,g),m=mix(-90.5,cx,g),C=function(x,yy){return n(m+(x+87)*.66*k)+' '+n(-157-5.2*g+(yy+157)*.66)};
+ mk('M'+C(-100,-164)+'C'+C(-114,-180)+' '+C(-106,-200)+' '+C(-95,-187)+'C'+C(-96,-208)+' '+C(-79,-209)+' '+C(-80,-188)+'C'+C(-70,-200)+' '+C(-56,-189)+' '+C(-70,-170+7*g),'c',H);
+ /* eyes, one on each side of the skull */
+ [-1,1].forEach(function(e){var b=a+e*mix(.96,.5,g),z=Math.cos(b);if(z<.12)return;var x=cx-14*Math.sin(b),w=Math.min(1,z*1.25),yy=-155.5;
+  if(o.shut)Q('M'+n(x-3.4*w)+' '+(yy-.3)+'C'+n(x-1.4*w)+' '+(yy+2.4)+' '+n(x+1.4*w)+' '+(yy+2.4)+' '+n(x+3.4*w)+' '+(yy-.3),2.6);
+  else{var rx=n(mix(2,2.5,g)*w),ry=n(mix(2.2,2.8,g));mk('M'+n(x-rx)+' '+yy+'a'+rx+' '+ry+' 0 1 0 '+n(2*rx)+' 0a'+rx+' '+ry+' 0 1 0 '+n(-2*rx)+' 0',INK,H)}});
+ /* wattles hang behind the beak */
+ [-1,1].forEach(function(e){var b=a+e*.2;if(e>0&&g<.25)return;var x=cx-16.5*Math.sin(b)-(e<0?0:0),q=e<0?mix(-1,1,sm(.3,.75,g)):-1;if(Math.abs(q)<.25)q=.25*(q<0?-1:1);var yy=mix(-149,-144.5,g);
+  Q('M'+n(x)+' '+n(yy)+'C'+n(x+5.6*q)+' '+n(yy+6)+' '+n(x+3.4*q)+' '+n(yy+14)+' '+n(x-1.4*q)+' '+n(yy+7),mix(2.6,1.8,g))});
+ /* beak: a cone that swings from the side to straight at the reader */
+ var bx=cx-17*sn,tx=cx-33*sn,ty=mix(-151,-145.5,g),hw=5.6*cs,top=mix(-158.3,-154.5,g),my=mix(-151,-150,g),Lx=bx-hw,Rx=bx+hw;
+ mk('M'+n(Lx)+' '+n(my)+'L'+n(bx)+' '+n(top)+'L'+n(Rx)+' '+n(my)+'L'+n(tx)+' '+n(ty)+'Z',WHITE,H);
+ if(sn>.12)Q('M'+n(bx)+' '+n(top)+'C'+n(mix(bx,tx,.35))+' '+n(top+.4)+' '+n(mix(bx,tx,.7))+' '+n(mix(top,ty,.45))+' '+n(tx)+' '+n(ty),mix(2.8,1.7,g)*Math.min(1,sn*1.6));
+ if(cs>.1){Q('M'+n(Lx)+' '+n(my)+'C'+n(mix(Lx,bx,.4))+' '+n(mix(my,top,.6))+' '+n(mix(Lx,bx,.7))+' '+n(top)+' '+n(bx)+' '+n(top)+'C'+n(mix(Rx,bx,.7))+' '+n(top)+' '+n(mix(Rx,bx,.4))+' '+n(mix(my,top,.6))+' '+n(Rx)+' '+n(my),1.9*Math.min(1,cs*1.5));
+  Q('M'+n(Lx)+' '+n(my)+'C'+n(mix(Lx,tx,.4))+' '+n(mix(my,ty,.2))+' '+n(mix(Lx,tx,.8))+' '+n(mix(my,ty,.7))+' '+n(tx)+' '+n(ty),1.9)}
+ Q('M'+n(tx)+' '+n(ty)+'C'+n(mix(tx,Rx,.35))+' '+n(mix(ty,my,.4))+' '+n(mix(tx,Rx,.7))+' '+n(mix(ty,my,.9))+' '+n(Rx)+' '+n(my),mix(2.8,1.9,g))}
+var WING='M-22-94C-32-54 10-30 44-40C66-47 80-68 84-94C62-106 14-108-22-94Z';
+function side(o){var T=place(o),B=function(d,w,l){br(d,w,T,1,l)},low=o.low||0,F='translate('+o.x+' '+(o.y-22)+') translate(0 21) scale('+(o.sx||1)+' 1) translate(0 -21)';
+ BEND=null;(o.legs||[]).forEach(function(l){leg(function(d,w){br(d,w,F,1,1)},l,low)});
+ BEND={hx:o.hx||0,hy:o.hy||0,tail:o.tail||0,tilt:o.tilt||0};
+ mk(warp(SIDE),'wo',T);mk(warp(SIDE),PK,place(o,o.lag));
+ var g=cl(o.yaw||0);if(g>.02)br('M-101.3-139C-103.5-150-105-158.5-94.5-166',3.15,T,cl(g*1.3),0,4);
+ br('M-99-161C-90-173-76-165-68-149C-54-121-14-118 22-123C52-128 76-140 99-160',4.8,T,1,0,1);br('M-102-145C-99-124-99-104-94-82C-86-46-60-22-24-15',4.6,T,1,0,1);B('M-14-11C52 0 112-42 119-110',5.2);
+ B('M97-159C113-168 125-150 114-122',4);B('M80-130C90-133 100-138 109-146',2.6);B('M82-116C93-119 103-124 112-131',2.6);B('M84-102C93-104 101-108 108-113',2.4);
+ head(o,T);
+ [[-84,-142],[-80,-126],[-82,-92],[-72,-74],[-62,-56],[-44,-38],[16,-24],[74,-44],[100,-74],[-66,-122],[-84,-108],[-56,-108],[-64,-98],[-46,-94],[-52,-80],[-36,-108],[-38,-66],[-24,-52],[90,-80],[46,-26],[-10,-28],[94,-98]].concat([[-12,-88],[6,-93],[24,-90],[42,-94],[60,-90],[74,-86],[-14,-72],[4,-76],[22,-74],[40,-78],[58,-73],[-2,-59],[16,-58],[34,-61],[50,-58],[14,-45],[30,-46]]).forEach(function(p,i){if(o.yaw>.15&&i<1)return;var w=pt(p[0],p[1]),K=BEND;BEND=null;br('M0 0l'+(5+tick(i,1)*3).toFixed(1)+' '+(4+tick(i,2)*3).toFixed(1),2.4,T+' translate('+w[0].toFixed(1)+' '+w[1].toFixed(1)+')');BEND=K});
+ BEND=null;var fl=o.flap||0,V=T+' rotate('+(-fl)+' -20 -92)',G=function(d,w){br(d,w,V)};mk(WING,PK,V);br('M-23-92C14-110 62-108 86-93',3.7,V,1,0,3);
+ br('M-23-93C-32-54 10-30 44-40C66-47 80-68 85.5-94',4.8,V,1,0,3);G('M-6-82C12-88 28-84 40-76',2.8);G('M0-70C16-74 32-72 46-66',2.8);G('M8-54C24-54 42-52 56-56',2.6);G('M46-84C54-82 62-80 70-82',2.4);}
+function onBowl(u,v,back){var m=1.38,e=Math.max(0,Math.abs(u)-m),c=Math.max(-m,Math.min(m,u)),w=106-44*Math.pow(cl(v),2.1);
+ return [w*Math.sin(c)+(u<0?-1:1)*e*70,-47+50*v+(back?-14:13*(1-v*.6))*Math.cos(c)-e*(30-46*v)]}
+function blade(u0,u1,v0,v1,b,back){var d='',n=26;for(var i=0;i<=n;i++){var t=i/n,p=onBowl(mix(u0,u1,t),mix(v0,v1,t)+b*Math.sin(Math.PI*t),back);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d}
+var BACK=[],FRONT=[];(function(){var i;
+ [[-1.7,.2,.02,-.06,3.4],[-.6,1.72,-.05,.04,3.6],[-1.3,.9,-.09,.03,2.6],[-.2,1.45,.1,-.07,2.8],[-1.3,-.1,.16,.1,2.2],[.1,1.25,.16,.2,2.2],[-.7,.6,.2,.24,2]].forEach(function(q){BACK.push([blade(q[0],q[1],q[2],q[3],0,1),q[4]])});
+ for(i=0;i<30;i++){var dir=i%2?1:-1,len=.85+tick(i,5)*.75,c=-1.25+2.5*((i*11)%30)/29,v=.08+.86*tick(i,6),sl=(.2+tick(i,7)*.26)*dir,u0=Math.max(-1.6,c-len/2),u1=Math.min(1.6,c+len/2);
+  FRONT.push([blade(u0,u1,Math.max(0,Math.min(1,v-sl/2)),Math.max(0,Math.min(1,v+sl/2)),(tick(i,8)-.3)*.16),2.9+tick(i,9)*2.3])}
+ [[-1.25,.3,.9,1.02,4],[-.3,1.25,1.02,.88,4],[-1.8,-.05,.0,.3,4.6],[1.84,-.15,.04,.34,4.8],[-1.7,-.5,.42,.8,3.8],[1.72,.45,.4,.86,3.8],[-1.74,-.6,.22,.1,3.2],[1.66,.7,.2,.05,3],[-1.45,.55,.0,.1,4.6],[-.75,1.5,.13,-.01,4.8],[-1.62,-.9,.7,.95,3],[1.6,.85,.68,.95,3]].forEach(function(q){FRONT.push([blade(q[0],q[1],q[2],q[3],.05),q[4]])});
+})();
 
-  /* The nest: straw drawn from a fixed seed, so it is always the same nest */
-  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  function add(g,d,w,c){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class',c||'straw');if(w)p.style.strokeWidth=w;$(g).appendChild(p);return p}
-  add('back','M-92-46C-60-64 60-64 92-46C60-34-60-34-92-46Z',3,'l p');
-  add('front','M-94-47C-60-32 60-32 94-47C92-16 62 0 40 0H-40C-62 0-92-16-94-47Z',0,'p');
-  for(var i=0;i<34;i++){
-    var t=i/33,y=-43+t*30,w=94-Math.pow(t,2.2)*44,a=-w+rnd()*w*.9,b=a+w*(.55+rnd()*.7);b=Math.min(b,w+4);
-    add('front','M'+a.toFixed(1)+' '+(y+rnd()*5-(Math.abs(a)/w)*4).toFixed(1)+'Q'+((a+b)/2).toFixed(1)+' '+(y+9+rnd()*7).toFixed(1)+' '+b.toFixed(1)+' '+(y+rnd()*5-(Math.abs(b)/w)*4).toFixed(1),1.3+rnd()*1.5);
-  }
-  [[-90,-46,-112,-56],[-88,-38,-108,-32],[-84,-28,-102,-14],[90,-46,114,-60],[88,-36,110,-34],[84,-24,104,-10],[-60,-46,-74,-62],[66,-46,80,-60]].forEach(function(s,i){
-    /* loose straws: bent blades that start inside the weave and thin out to the tip, each with a shorter one beside it */
-    var dx=s[2]-s[0],dy=s[3]-s[1],bx=s[0]-dx*1.1,by=s[1]-dy*1.1;
-    function blade(tx,ty,bend,h){
-      var lx=tx-bx,ly=ty-by,L=Math.sqrt(lx*lx+ly*ly),nx=-ly/L*h,ny=lx/L*h,cx=(bx+tx)/2,cy=(by+ty)/2-bend;
-      add('front','M'+(bx+nx).toFixed(1)+' '+(by+ny).toFixed(1)+'Q'+(cx+nx).toFixed(1)+' '+(cy+ny).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+'Q'+(cx-nx).toFixed(1)+' '+(cy-ny).toFixed(1)+' '+(bx-nx).toFixed(1)+' '+(by-ny).toFixed(1)+'Z',0,'k');
-    }
-    blade(s[2],s[3],8+i%3*3,1.7);
-    blade(s[2]-dx*.4,s[3]+7+i%2*3,6+i%3*2,1.2);
-  });
+  function weave(L,c){L.forEach(function(q){mk(str(poly(q[0],(q[1]+3)*1.15,1)),c);mk(str(poly(q[0],q[1]*1.15,1)),INK)})}
+  on('back');mk('M-104-47C-94-66 94-66 106-47C94-26-94-26-104-47Z',DEEP);weave(BACK,DEEP);
+  on('front');(function(){var d='M'+onBowl(-1.38,0).join(' '),u;for(u=-1.3;u<1.4;u+=.1)d+='L'+onBowl(u,0).join(' ');for(u=1.38;u>-1.4;u-=.1)d+='L'+onBowl(u,1).join(' ');mk(d+'Z','so');weave(FRONT,STRAW)})();
+var S=58,X0=425,XE=-440,STOP=160,NEAR=138,OUT=-150,V=108,ND=-16,DOWN=36;
+function ease(u){return u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2}
+var UP=-10;
+/* one step: push off, fold the foot high under the body, stretch it forward with open toes, land */
+function legs(ph,amp,tuck){tuck=tuck||0;return [18,4].map(function(h,i){var p=((ph+i*.5)%1+1)%1,X,up=0,r=0,c=0;
+ if(p<.5){X=-S/2+S*p*2;var e=sm(.41,.5,p);r=-.45*e;up=3*e}
+ else{var q=(p-.5)*2;X=S/2-S*(q<.5?1.75*q*q+.125*q:1-Math.pow(1-q,1.8)*1.741);up=3*(1-q)+27*Math.sin(Math.PI*Math.pow(q,.8))*(1-.25*q);c=sm(0,.25,q)*(1-sm(.5,.8,q));r=mix(-.45,.38,sm(.15,.8,q))*(1-sm(.88,1,q))}
+ return {h:h,x:h+X*amp+(i?-9:9)*(1-amp),y:21-up*amp-tuck,r:r*amp+tuck*.03,c:Math.max(c*amp,cl(tuck/11)*.8)}})}
+/* as in the first film: feet stay put on the ground, the head holds still and then darts forward */
+function walk(x,dist,amp){var ph=dist/(2*S),q=(ph*2)%1,h=q<.38?8-16*ease(q/.38):-8+16*(q-.38)/.62;
+ return{x:x,y:0,low:UP-Math.abs(Math.sin(ph*2*Math.PI))*3.5*amp,hx:h*amp,hy:-Math.abs(h)*.2*amp,tail:0,legs:legs(ph,amp),lag:4*amp}}
+function squash(u,k){return u<0||u>.5?0:k*Math.exp(-u*8)*Math.cos(u*18)}
+function jump(u,a,b,y0,y1,h){var k=Math.sin(Math.PI*u);return{x:mix(a,b,u),low:y1?mix(UP,0,u):mix(0,UP,u),y:mix(y0,y1,u)-h*k,flap:Math.abs(Math.sin(u*Math.PI*3))*42,legs:legs(.25,0,13*k),rot:4*Math.cos(Math.PI*u)*k*1.6,hx:-5*k,hy:-4*k,lag:4*k,tail:7*k}}
+var T0,D1,A,B1,C0,PUSH,C,D,LAY,RISE,GO0,GO,LAND,WALK,END,GONE;
+  /* the scene's clock follows the width of the page */
+  function clock(){T0=.1;D1=(X0-STOP)/V;A=T0+D1;B1=A+3;C0=B1+.8;PUSH=.46;C=C0+PUSH;D=C+.55;LAY=D+.9+2.9;RISE=D+.9+3.5;GO0=RISE+1.35;GO=GO0+PUSH;LAND=GO+.55;WALK=LAND+.3;GONE=WALK+(OUT-XE)/V;END=GONE+2.6}
+
+/* before a jump: bend the legs, wait a beat, then push up until they are straight */
+function push(o,v,base){var d=v<.28?ease(cl(v/.28)):v<.35?1:1-1.25*ease(cl((v-.35)/.11)),k=Math.max(0,d);o.low=base+24*d;o.hx=-3*k;o.hy=7*k-3*(d<0?1:0);o.tail=6*k;o.flap=9*k;o.rot=2.5*k;o.legs=legs(.25,0);return o}
+function pose(t){var o,u;
+ if(t<A)return walk(X0-V*Math.max(0,t-T0),V*Math.max(0,t-T0),cl((A-t)*5));
+ if(t<B1){var a=A+.3,b=A+2.45,q=t-a;/* the body stays, only the head turns to the reader */
+  var y=ease(cl(q/.42))+.07*Math.sin(Math.PI*cl((q-.42)/.3))-ease(cl((t-b)/.42)),dip=Math.sin(Math.PI*cl(q/.42))+Math.sin(Math.PI*cl((t-b)/.42)),br_=Math.sin((t-A)*3),mx=0,my=0;
+  /* the head never tilts: it stays upright and darts from one spot to the next, then holds still */
+  [[.72,0,-7],[1.08,-8,-2],[1.46,7,-2],[1.82,3,6],[2.1,0,0]].reduce(function(p,m){var k=ease(cl((q-m[0])/.11));mx+=(m[1]-p[1])*k;my+=(m[2]-p[2])*k;return m},[0,0,0]);
+  return{x:STOP,y:0,low:UP,legs:legs(.25,0),yaw:y,hx:5*cl(y)+mx,hy:3.5*dip-2*cl(y)+.8*br_+my,tail:1.2*br_,shut:(q>.12&&q<.27)||(q>1.09&&q<1.18)||(q>1.83&&q<1.92)||(t>b+.12&&t<b+.27)}}
+ if(t<C0){/* a small step closer, and she looks into the nest */u=t-B1;var st=sm(0,.4,u),k=Math.sin(Math.PI*cl((u-.15)/.65));o=walk(mix(STOP,NEAR,st),S*2*.25+S*st,Math.sin(Math.PI*cl(u/.4)));o.hx=-9*k;o.hy=24*k;o.tail+=6*k;return o}
+ if(t<C)return push({x:NEAR,y:0},t-C0,UP);
+ if(t<D){u=(t-C)/.55;o=jump(u,NEAR,2,0,ND,58);o.low-=6*(1-cl(u*4));return o}
+ if(t<RISE){u=t-D;o={x:4,y:ND,hx:0,hy:0};
+  if(u<.9){var s=ease(u/.9);o.low=DOWN*s;o.dx=Math.sin(u*22)*5*(1-u/.9);o.tail=5*Math.sin(u*22+1)*(1-u/.9);o.hx=3*s;o.hy=8*s;o.sy=1-squash(u,.07);o.legs=u<.45?legs(.25,0):[];return o}
+  u-=.9;/* she concentrates, the rump goes up, the egg is laid, down again */
+  var c=u>1.3&&u<2.9,z=c?ease(cl((u-1.3)/1.2)):0,p=u>=2.9?u-2.9:-1,up=p<0?0:p<.14?ease(p/.14):1-ease(cl((p-.14)/.36)),rest=p<0?z:1-ease(cl((p-.14)/.36));
+  o.low=DOWN-5*rest-15*up;o.px=-46;o.rot=-10*rest-11*up;o.tail=7*rest+10*up;
+  o.dx=c?Math.sin(u*38)*.65*z:0;o.hx=3-4*rest;o.hy=8+Math.sin(u*2.4)*2*(1-rest)+9*rest-16*up;o.flap=30*up;o.shut=c||(u>.6&&u<.74);o.sy=1+.01*Math.sin(u*2.6)-(p>.5?squash(p-.5,.06):0);return o}
+ if(t<GO0){u=t-RISE;s=ease(cl(u/.55));var l=Math.sin(Math.PI*cl((u-.5)/.85));/* proud */return{x:4,y:ND,low:DOWN*(1-s),hx:3-3*s-5*l,hy:8-8*s-9*l,tail:7*l,rot:2*l,shut:u>.75&&u<1.1,legs:s>.55?legs(.25,0):[]}}
+ if(t<GO)return push({x:4,y:ND},t-GO0,0);
+ if(t<LAND){u=(t-GO)/.55;o=jump(u,4,OUT,ND,0,56);o.low-=6*(1-cl(u*4));return o}
+ if(t<WALK){u=t-LAND;return{x:OUT,y:0,sy:1-squash(u,.08),sx:1+squash(u,.04),low:UP+17*Math.sin(Math.PI*cl(u/.3))*(1-u),legs:legs(.25,0)}}
+ u=V*(t-WALK);return walk(OUT-u,u+S/2,cl((t-WALK)*5))}
 
   /* Eggs stay in the nest: up to three, then a fresh start */
-  var spots=[[0,-52,0],[-34,-49,-12],[34,-49,11]],eggs=spots.map(function(s){
-    var p=add('eggs','M0-25C12-25 18-6 18 3C18 14 10 20 0 20C-10 20-18 14-18 3C-18-6-12-25 0-25Z',3,'l');p.style.fill='var(--egg)';p.style.stroke='var(--dk)';
-    p.setAttribute('transform','translate('+s[0]+' '+s[1]+') rotate('+s[2]+')');p.style.opacity=0;p.style.transition='opacity .4s';return p});
-
-  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function clamp(t){return Math.max(0,Math.min(1,t))}
-  function f(n){return n.toFixed(1)}
-
-  /* One drawing of the hen. x,y feet; low = how far she has crouched; hx,hy head; amp = how much she walks */
-  function draw(o){
-    hen.setAttribute('transform','translate('+f(o.x)+' '+f(o.y)+')');
-    var X=-52+o.hx,Y=-148+o.hy,low=o.low,g=.42*Math.max(0,-104-Y),jump=(o.flap||0)*.3;
-    $('torso').setAttribute('transform','translate('+f(o.sx||0)+' '+f(low+(o.bob||0))+') rotate('+f(o.tilt||0)+' 0 -80)');
-    $('body').setAttribute('d','M'+f(X)+' '+f(Y-17)+'C'+f(X+24)+' '+f(Y-17)+' '+f(X+30)+' -133 -6 -124C10 -115 26 -118 40 -126C44 -150 58 -172 70 -166C79 -161 75 -149 72 -142C84 -156 100 -154 100 -144C100 -135 92 -131 87 -128C100 -132 110 -124 106 -115C101 -104 88 -104 82 -100C78 -70 58 -44 14 -42C-36 -40 -72 -64 -72 -98C-72 '+f(-98-g)+' '+f(X-17)+' '+f(Y+6+g)+' '+f(X-16)+' '+f(Y+6)+'C'+f(X-19)+' '+f(Y-8)+' '+f(X-12)+' '+f(Y-17)+' '+f(X)+' '+f(Y-17)+'Z');
-    $('wattle').setAttribute('d','M'+f(X-14)+' '+f(Y+6)+'q-9 5-6 14q5 6 10-1q2-6 1-13Z');
-    $('beak').setAttribute('d','M'+f(X-15)+' '+f(Y-5)+'L'+f(X-32)+' '+f(Y+2)+'L'+f(X-14)+' '+f(Y+7)+'Z');
-    ['white','eye'].forEach(function(id){$(id).setAttribute('transform','translate('+f(X-4-(id==='eye'?1.5:0))+' '+f(Y)+')');$(id).style.opacity=o.shut?0:1});
-    $('lid').setAttribute('d',o.shut?'M'+f(X-10)+' '+f(Y)+'q5 5 10 0':'');
-    $('comb').setAttribute('d','M'+f(X-14)+' '+f(Y-8)+'C'+f(X-24)+' '+f(Y-24)+' '+f(X-13)+' '+f(Y-34)+' '+f(X-7)+' '+f(Y-24)+'C'+f(X-7)+' '+f(Y-42-jump)+' '+f(X+9)+' '+f(Y-42-jump)+' '+f(X+8)+' '+f(Y-24)+'C'+f(X+16)+' '+f(Y-33)+' '+f(X+26)+' '+f(Y-22)+' '+f(X+15)+' '+f(Y-6)+'Z');
-    $('wing').setAttribute('transform','rotate('+f(-(o.flap||0))+' -14 -98)');
-    ['A','B'].forEach(function(id,i){
-      var p=(o.phase+i*.5)%1,fx,up,rot=0;
-      if(p<.5){fx=-S/2+S*p*2;up=0}else{var q=(p-.5)*2;fx=S/2-S*ease(q);up=Math.sin(Math.PI*q)*13;rot=-20*Math.sin(2*Math.PI*q)}
-      fx*=o.amp;up*=o.amp;rot*=o.amp;up+=(o.tuck||0);
-      var hx=i?20:-10,hy=-50+low+(o.bob||0),x=hx+fx,y=-up;
-      $('boot'+id).setAttribute('transform','translate('+f(x)+' '+f(y)+') rotate('+f(rot)+')');
-      $('leg'+id).setAttribute('d','M'+f(hx)+' '+f(hy)+'L'+f(x+3)+' '+f(y-26));
-    });
-  }
+  var EGG='M0-78C13-78 19-58 19-49C19-37 11-31 0-31C-11-31-19-37-19-49C-19-58-13-78 0-78Z',SPOTS=[0,-42,42];
+  function eggs(t,n){on('eggs');var c=n%3+(t>=LAY?1:0);$('eggs').style.opacity=n%3===2?1-sm(END-.7,END-.1,t):1;
+    for(var i=c-1;i>=0;i--){var w=i===n%3&&t>GONE?5*Math.sin((t-GONE)*19)*Math.exp(-(t-GONE)*4.5):0,E='translate('+SPOTS[i]+' '+(i?2:0)+') rotate('+(w+(i?i*20-30:0)*.8).toFixed(2)+' 0 -31)';
+      mk(EGG,WHITE,E);mk(EGG,'e',E+' translate(4 2)');br('M-19-50C-18-70-8-79 1-78C14-76 20-58 18-46',3.2,E)}end()}
 
   var words={walk:'Hatching a masterpiece',sit:'Egg in progress',done:'Coming soon'},now='walk',wt;
   function tell(k){if(k===now)return;now=k;say.classList.add('off');clearTimeout(wt);wt=setTimeout(function(){say.textContent=words[k];say.classList.remove('off')},still?0:200)}
+  function scene(t,n){tell(t<D-.05?'walk':t<LAY+.4?'sit':'done');eggs(t,n);on('hen');var o=pose(t);if(o.x<X0-1&&o.x>XE+1)side(o);end()}
 
-  var EDGE=124,NEST=-24,DOWN=38;
-  /* Walking: feet stay put on the ground and the head holds still, then darts forward */
-  function walk(x,dist,amp){
-    var ph=dist/(2*S),q=(ph*2)%1,h=q<.38?7-14*ease(q/.38):-7+14*(q-.38)/.62;
-    return{x:x,y:0,low:0,hx:h*amp,hy:Math.abs(h)*-.15*amp,phase:ph,amp:amp,bob:-Math.abs(Math.sin(ph*2*Math.PI))*3*amp}
-  }
-  function scene(t,n){
-    var v=Math.max(95,W/7.5),from=W/2+(n?110:20),to=-W/2-120,d,o;
-    d=(from-EDGE)/v;var laid=d+5.15;eggs.forEach(function(e,i){e.style.opacity=i<n%3||(i===n%3&&t>=laid)?1:0});
-    if(t<d){tell('walk');return walk(from-v*t,v*t,clamp((d-t)*5))}t-=d;
-    var base={x:EDGE,y:0,low:0,hx:0,hy:0,phase:.25,amp:0};
-    function put(p){for(var k in p)base[k]=p[k];return base}
-    if(t<.8){var k=Math.sin(Math.PI*clamp(t/.8));return put({hx:-10*k,hy:24*k})}t-=.8;                       /* looks into the nest */
-    if(t<.55){var j=t/.55;return put({x:EDGE*(1-j),y:NEST*j-Math.sin(Math.PI*j)*52,flap:Math.abs(Math.sin(j*Math.PI*3))*38,tuck:Math.sin(Math.PI*j)*14})}t-=.55;
-    tell(t<5.2?'sit':'done');
-    if(t<.9){var s=ease(t/.9);return put({x:0,y:NEST,low:DOWN*s,sx:Math.sin(t*22)*4*(1-t/.9),hx:4*s,hy:12*s})}t-=.9;   /* wriggles down */
-    if(t<3.4){                                                                                                   /* concentrates */
-      var c=t>1.5&&t<2.9,z=c?(t-1.5)/1.4:t>=2.9?Math.max(0,1-(t-2.9)/.2):0,pop=t>=2.9?Math.sin(Math.PI*(t-2.9)/.5):0;
-      return put({x:0,y:NEST,low:DOWN+z*3-pop*16,sx:c?Math.sin(t*60)*1.8*z:0,hx:4,hy:12+Math.sin(t*2.4)*2*clamp((3.4-t)*3)+z*8-pop*22,shut:c||(t>.7&&t<.85),flap:pop*30})
-    }t-=3.4;
-    if(t<.6){var u=ease(t/.6);return put({x:0,y:NEST,low:DOWN*(1-u),hx:4-4*u,hy:12-12*u})}t-=.6;
-    if(t<1.3){var l=Math.sin(Math.PI*clamp(t/1.3));return put({x:0,y:NEST,hx:8*l,hy:-6*l,tilt:-3*l,shut:t>.5&&t<.95})}t-=1.3; /* proud */
-    if(t<.55){var m=t/.55;return put({x:-EDGE*m,y:NEST*(1-m)-Math.sin(Math.PI*m)*44,flap:Math.abs(Math.sin(m*Math.PI*3))*38,tuck:Math.sin(Math.PI*m)*14})}t-=.55;
-    if(t<.35)return put({x:-EDGE});t-=.35;
-    d=(-EDGE-to)/v;
-    if(t<d)return walk(-EDGE-v*t,v*t+S/2,clamp(t*5));t-=d;
-    return t<1.6?put({x:to}):null;
-  }
-
-  var n=0,t=0,last=0;
-  function step(dt){
-    var o=scene(t,n);
-    if(!o){n++;t=0;o=scene(0,n)}
-    draw(o);t+=dt;
-  }
-  if(still){tell('sit');draw({x:0,y:NEST,low:DOWN,hx:4,hy:12,phase:.25,amp:0});return}
-  step(0);
-  requestAnimationFrame(function go(ts){if(last>=0){step(Math.min(.05,last?(ts-last)/1000:0));last=ts;requestAnimationFrame(go)}});
+  /* Scene units: nest at x 0, ground at y 0. The hen always enters and leaves past the edge of the page */
+  function size(){var r=stage.getBoundingClientRect();if(!r.height)return;var H=Math.max(335,Math.min(400,r.height)),w=H*r.width/r.height;if(w<540){w=540;H=w*r.height/r.width}
+    svg.setAttribute('viewBox',[-w/2,-Math.min(H-24,Math.max(308,H*.62)),w,H].map(Math.round).join(' '));X0=w/2+130;XE=-w/2-130;V=Math.max(108,Math.min(165,w/8));clock()}
+  size();
+  if(still){tell('sit');on('hen');side(pose(D+1.2));addEventListener('resize',size);return}
+  var n=0,t=0,last=0,due=0;
+  addEventListener('resize',function(){var past=t-A;size();if(past>0)t=A+past});
+  scene(0,0);
+  /* thirty drawings a second, like the film */
+  requestAnimationFrame(function go(ts){var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;t+=dt;due+=dt;if(due>=.03){due%=.03;if(t>END){t=0;n++}scene(t,n)}requestAnimationFrame(go)});
 })();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
