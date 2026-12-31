@@ -1,0 +1,223 @@
+/* Sponsor brand activation sample. Loaded after style.css */
+.sp-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.8rem 2rem;align-items:start;margin:clamp(3.5rem,8vw,7rem) 0 clamp(1.4rem,3vw,2.4rem)}
+.sp-h h2{margin:0;max-width:19ch;font-weight:300;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.1;letter-spacing:-.03em}
+.sp-h p{margin:.3rem 0 0;max-width:34rem;font-size:1rem;line-height:1.6}
+.sp-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid rgba(128,128,128,.28);border-left:1px solid rgba(128,128,128,.28)}
+.sp-logos li:nth-child(n){display:grid;place-items:center;min-height:5.2rem;padding:.6rem;text-align:center;font-size:clamp(.85rem,1.3vw,1.15rem);letter-spacing:-.01em;border-right:1px solid rgba(128,128,128,.28);border-bottom:1px solid rgba(128,128,128,.28)}
+#top .s7{grid-column:span 7}#top .s5{grid-column:span 5}#top .s6{grid-column:span 6}
+#top .sp-ph{aspect-ratio:var(--ar);height:auto}
+#top .sp-ph img{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover;object-position:var(--pos)}
+#top .sp-ph .cap,#top .sp-lan .cap,#top .sp-3d .cap{margin:0}
+.sp-lan{aspect-ratio:7/8;background:radial-gradient(120% 90% at 50% 40%,#1c1a33,#0b0b10 70%)!important}
+.lan-svg{position:absolute;inset:0;width:100%;height:100%;font-family:Chivo,sans-serif;filter:drop-shadow(0 24px 24px rgba(0,0,0,.55))}
+.orb{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;filter:blur(2px);opacity:.2}
+.o1{left:-12%;top:30%;background:#eb001b}.o2{right:-14%;top:46%;background:#f79e1b}
+.sp-3d{aspect-ratio:5/6;background:radial-gradient(90% 75% at 50% 42%,#34343f,#0b0b0e 75%)!important;cursor:grab;touch-action:pan-y}
+.sp-3d[data-wow="award"]{aspect-ratio:1;background:radial-gradient(90% 75% at 50% 45%,#2b2a55,#0a0a12 75%)!important}
+.sp-3d canvas{position:absolute;inset:0;width:100%;height:100%}
+.sp-pops{list-style:none;margin:0 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+.sp-pops img{display:block;width:100%;height:auto;border-radius:.5rem}
+.sp-win{margin:0}
+.sp-win div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.sp-win img{display:block;width:100%;height:auto;border-radius:.5rem}
+.sp-win figcaption{margin-top:.7rem;font-size:.85rem;opacity:.7}
+@media (max-width:860px){
+  .sp-h{grid-template-columns:minmax(0,1fr)}
+  .sp-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sp-logos li:nth-child(n){min-height:3.8rem}
+  #top .s4,#top .s5,#top .s6,#top .s7,#top .s8{grid-column:span 12}
+  #top .sp-ph{aspect-ratio:3/2}
+  .sp-pops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp-win div{gap:.3rem}
+}
+#top .sp-lan img.ly{position:absolute;height:auto;min-height:0;aspect-ratio:auto;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(0,0,0,.55));will-change:transform}
+#top .sp-lan img.la{left:1%;top:2%;width:50%}
+#top .sp-lan img.lb{right:-6%;top:9%;width:62%;z-index:1}
+#top .sp-lan img.bs{filter:blur(22px)}
+#top .sp-lan img.lp{position:absolute;left:-4%;top:-4%;width:108%;height:108%;min-height:0;object-fit:cover;object-position:50% 60%;filter:none}
+#top .sp-lan img.lp.bs{filter:blur(22px)}
+.sp-3d.sp-spin{aspect-ratio:1;background:radial-gradient(90% 75% at 50% 45%,#2b2a55,#0a0a12 75%)!important}
+.sp-show{aspect-ratio:16/9}
+#top .sp-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#top .sp-show img.on{opacity:1}
+#top .sp-show .cap,#top .sp-wall .cap{margin:0;z-index:2}
+#top .sp-wall img{width:100%;height:auto;min-height:0;aspect-ratio:auto}
+@media(max-width:760px){.sp-show{aspect-ratio:4/3}}
+.sp-band{background:#000;border-radius:14px;padding:30px 0;overflow:hidden;position:relative}
+.sp-run{display:flex;overflow:hidden}
+.sp-run ul{display:flex;flex:none;align-items:center;margin:0;padding:0;list-style:none;animation:sp-run 80s linear infinite}
+.sp-run.r2 ul{animation-duration:60s}
+.sp-run li{flex:none;display:flex;align-items:center;height:76px;padding:0 40px;color:#fff}
+.sp-run li span{font-size:27.5px;letter-spacing:-.02em;white-space:nowrap}
+#top .sp-run img{display:block;height:31.2px;width:auto;min-height:0;aspect-ratio:auto;filter:brightness(0) invert(1)}
+#top .sp-run img.l-mastercard,#top .sp-run img.l-tryg,#top .sp-run img.l-bec,#top .sp-run img.l-amex-solid{height:45.6px}
+#top .sp-run img.l-danske,#top .sp-run img.l-jyske{height:24px}
+#top .sp-run img.l-visa{height:26.4px}#top .sp-run img.l-infosys{height:33.6px}#top .sp-run img.l-wise{height:26.4px}
+.sp-band:before,.sp-band:after{content:'';position:absolute;top:0;bottom:0;width:8%;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000,transparent)}
+.sp-band:before{left:0}.sp-band:after{right:0;transform:scaleX(-1)}
+@keyframes sp-run{to{transform:translateX(-50%)}}
+@media(max-width:760px){.sp-run li{padding:0 24px;height:62px}.sp-run li span{font-size:21.5px}}
+@media(prefers-reduced-motion:reduce){.sp-run ul{animation:none;flex-wrap:wrap;flex:1;justify-content:center}.sp-run li[aria-hidden]{display:none}.sp-band:before,.sp-band:after{display:none}}
+.sp-show{aspect-ratio:var(--ar,16/9)}
+#top .sp-show.fill{aspect-ratio:auto;height:auto}
+@media(max-width:860px){.sp-show,#top .sp-show.fill{aspect-ratio:4/3}#top .sp-show.fill{aspect-ratio:4/5}}
+.sp-lan .stk{position:absolute;inset:0;overflow:hidden}
+#top .sp-lan .stk img{position:absolute;left:0;top:0;width:100%;height:auto;min-height:0;max-width:none;aspect-ratio:auto;object-fit:fill}
+#top .sp-lan .stk img.st{top:28.57%;filter:drop-shadow(0 .2rem .2rem rgba(90,40,0,.3));transform-origin:42% 8%}
+#top .sp-lan.up .stk img.st{transform:translate(112%,-9%) rotate(-7deg)}
+#top .sp-lan.in .stk img.st{animation:lan-in 2.3s .2s both}
+@keyframes lan-in{0%{transform:translate(112%,-9%) rotate(-7deg);animation-timing-function:cubic-bezier(.25,.6,.35,1)}52%{transform:translate(0,-5%) rotate(-3deg);animation-timing-function:ease-in}66%{transform:translate(0,0) rotate(2.2deg);animation-timing-function:ease-in-out}82%{transform:translate(0,0) rotate(-.9deg);animation-timing-function:ease-in-out}100%{transform:none}}
+
+/* Mastercard tee in 3D, on the bare page */
+#top .sp-tee{position:relative;height:600px;background:none!important;border-radius:0;overflow:visible;container-type:size;aspect-ratio:auto}
+.sp-tee canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+.sp-tee canvas:active{cursor:grabbing}
+.sp-tee i{position:absolute;left:50%;top:85%;width:min(54cqw,46cqh);height:7%;transform:translateX(-50%);background:radial-gradient(ellipse,#26192f70,transparent 68%);filter:blur(5px)}
+@media(max-width:700px){#top .sp-tee{height:440px}}
+
+/* Copenhagen Fintech cap in 3D, beside the booth */
+#top .sp-tee.sp-cap{height:auto;min-height:380px}
+.sp-cap i{top:calc(44.6% + min(31cqw,37cqh));width:min(64cqw,72cqh);height:min(8cqw,8cqh)}
+#top .sp-tee.sp-side{height:auto;min-height:420px}
+/* lanyard photo in a taller frame, the layers stay aligned */
+#top .sp-lan.s4{aspect-ratio:3/4}.sp-lan.s4 .stk{left:-8.3%;right:auto;width:116.7%}
+#top .sp-ph.tall{aspect-ratio:var(--ar)}
+@media(min-width:861px){#top .sp-ph.fit{aspect-ratio:auto;align-self:stretch;height:100%}}
+/* cap on the same near black tile as the bottle in the brand identity sample */
+#top .sp-tee.sp-cap{background:#101014!important;border-radius:.96rem;overflow:hidden}
+.sp-cap i{background:radial-gradient(ellipse,#000 0,transparent 68%)}
+/* tee on the same near black, with a soft light behind it so the black cloth stays readable */
+#top .sp-tee.sp-side{background:radial-gradient(62% 62% at 50% 45%,#4a4a57,#101014 100%)!important;border-radius:.96rem;overflow:hidden}
+.sp-side i{background:radial-gradient(ellipse,#000 0,transparent 68%)}
+
+/* BEC windows: plan, graphics, photo, one after the other */
+#top .sp-bg{aspect-ratio:21/9;background:#fff;position:relative;overflow:hidden}
+.sp-bg::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #e4e4e4;pointer-events:none;z-index:1}
+.bg-in{position:absolute;left:0;width:100%;aspect-ratio:3/2;top:68%;transform:translateY(-68%)}
+#top .bg-in svg,#top .bg-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+/* step 1, the ink lines draw themselves one after the other */
+.bg-pl .ln path{fill:none;stroke:#111;stroke-width:1.5;stroke-dasharray:1 1.2;stroke-dashoffset:0}
+.bg-pl .fi{fill:#111;fill-opacity:.045}
+.sp-bg[data-step=blank] .bg-pl .ln path{stroke-dashoffset:1.1}
+.sp-bg[data-step=plan] .bg-pl .ln path{transition:stroke-dashoffset var(--t) cubic-bezier(.35,0,.3,1) var(--d)}
+.sp-bg[data-step=blank] .fi{fill-opacity:0}
+.sp-bg[data-step=plan] .fi{transition:fill-opacity .5s 1.9s}
+/* step 2, the graphics; step 3, the photo */
+.bg-pl .gr{fill:#1a2542}.bg-pl .gr path{fill:#6bcdac}
+.sp-bg .gr{opacity:0;transform:translateY(-26px)}
+.sp-bg[data-step=mock] .gr,.sp-bg[data-step=photo] .gr{opacity:1;transform:none;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sp-bg[data-step=mock] .g2{transition-delay:.35s}.sp-bg[data-step=mock] .g3{transition-delay:.7s}
+.sp-bg .ph{opacity:0;transition:opacity .5s ease}.sp-bg[data-step=photo] .ph{opacity:1;transition-duration:.7s}
+#top .sp-bg .cap{margin:0;opacity:0;transition:opacity .3s;z-index:2}
+#top .sp-bg[data-step=plan] .c1,#top .sp-bg[data-step=mock] .c2,#top .sp-bg[data-step=photo] .c3{opacity:1}
+@media(max-width:860px){#top .sp-bg{aspect-ratio:3/2}.bg-pl .ln path{stroke-width:3.4}}
+/* the award, Corinna's model, on the same near black as tee and cap */
+#top #award3d{aspect-ratio:3/1;background:#101014!important}
+#award3d canvas{outline-offset:-4px}#award3d canvas:active{cursor:grabbing}
+
+/* section opener with the sponsor's logo first, title and text beside it (trial on Mastercard) */
+.sp-hl{align-items:center}
+.sp-hl .mk svg,.sp-hl .mk img{display:block;height:clamp(5rem,11vw,9.5rem);width:auto}
+.sp-hl p{margin-top:1rem}
+@media(max-width:860px){.sp-hl{gap:1.4rem}.sp-hl .mk svg,.sp-hl .mk img{height:4.6rem}}
+
+/* the site's own grid (site.css): 6 columns, gutter = one 35th, rows of 1.5 columns; 4 columns on phones. Grid button or G key */
+main.sp{position:relative;container-type:inline-size}
+.gl{position:absolute;inset:0;z-index:90;display:none;pointer-events:none;overflow:hidden}
+.gl.on{display:block}
+.gli{--W:calc(100cqw - 2*var(--gut));--c:calc(var(--W)/7);--g:calc(var(--W)/35);--h:calc(var(--c)*1.5);position:absolute;inset:0;margin:0 var(--gut);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);
+ background:linear-gradient(to bottom,rgba(240,40,100,.45) 0 1px,transparent 1px calc(var(--h) - 1px),rgba(240,40,100,.45) calc(var(--h) - 1px) var(--h),rgba(240,40,100,.03) var(--h) calc(var(--h) + var(--g)));background-size:100% calc(var(--h) + var(--g))}
+.gli i{background:rgba(240,40,100,.035);border-left:1px solid rgba(240,40,100,.35);border-right:1px solid rgba(240,40,100,.35)}
+@media (max-width:860px){.gli{--W:calc(100cqw - 2*var(--gut));--c:calc(var(--W)/4.6);--g:calc(var(--W)/23);grid-template-columns:repeat(4,minmax(0,1fr))}.gli i:nth-child(n+5){display:none}}
+/* tiles and titles use the same gutter, so their edges land on the grid columns */
+main.sp .ci-dk{--gap:calc((100cqw - 2*var(--gut))/35)}
+main.sp .sp-h{column-gap:var(--gap)}
+@media (max-width:860px){main.sp .ci-dk{--gap:calc((100cqw - 2*var(--gut))/23)}}
+.gt{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:92;font:400 .75rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:.45rem .9rem;cursor:pointer}
+.gt[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* sponsor logos in the opening, above Role: one soft ink on the page, no box, fading out at both ends */
+.sp-band{grid-column:1/-1;grid-row:4;min-width:0;background:none;border-radius:0;padding:0;margin-top:clamp(2.2rem,4.5vw,3.6rem)}
+.sp-band:before,.sp-band:after{width:9%;background:linear-gradient(90deg,var(--paper,#fff),transparent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #top .sp-run img{filter:invert(1)}}
+/* logos are ready-made in translucent black (spn/ink), no filter, opacity or mask: a long moving strip with those went blank on iPhone */
+.sp-run li{color:#111;height:64px}
+#top .sp-run img{filter:none}
+/* moved by wow.js step by step, each logo its own small layer: iPhone leaves holes in one long strip moved by a css animation */
+.sp-run.js ul{animation:none}.sp-run.js li{will-change:transform}
+.sp-run:not(.js) ul{animation-name:sp-run1}@keyframes sp-run1{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.sp-run ul[aria-hidden]{display:none}}
+main.sp .ci-hero .ci-meta{grid-row:5;margin-top:clamp(1.6rem,3vw,2.4rem)}
+@media(max-width:860px){.sp-band{grid-row:5}main.sp .ci-hero .ci-meta{grid-row:6}}
+
+/* logo with its name, top edge level with the capitals of the title */
+.sp-hl{align-items:start}
+.sp-hl .mk{padding-top:calc(clamp(1.7rem,3.2vw,2.8rem)*.19)}
+.sp-hl .mk svg,.sp-hl .mk img{height:clamp(6rem,13.5vw,11.5rem)}
+@media(max-width:860px){.sp-hl .mk{padding-top:0}.sp-hl .mk svg,.sp-hl .mk img{height:6rem}}
+/* 3D tiles take exactly the height of the photo beside them, at every window width */
+@media(min-width:861px){#top .sp-tee.sp-side,#top .sp-tee.sp-cap{min-height:0;align-self:stretch}}
+/* long title: wide enough for two or three even lines */
+@media (min-width:861px){main.sp h1{max-width:none;width:100%;text-wrap:balance}}
+/* opening: caption, then one text flowing evenly over two columns */
+@media (min-width:861px){main.sp .ci-hero .lede p.la{grid-column:3/7;grid-row:1;align-self:start;margin:0!important;columns:2;column-gap:calc(100cqw/35);column-fill:balance;orphans:1;widows:1;break-inside:auto}}
+/* chapters open like a case of their own: a line, a small number, the name in black and its idea in grey, then the pictures */
+.sp-ch{display:grid;gap:var(--gap);min-width:0;margin-top:clamp(6rem,13vw,12rem)}
+.sp-ch:first-of-type{margin-top:clamp(3rem,6vw,5rem)}
+.sp-op{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);border-top:1px solid #111;padding-top:clamp(1.2rem,2.6vw,2.4rem);margin-bottom:clamp(1.2rem,2.6vw,2.4rem)}
+.sp-op .sd{grid-column:1/3}
+.sp-op .mk{margin-top:.35rem}
+.sp-op .mk svg{display:block;height:clamp(5.5rem,11vw,9.5rem);width:auto}
+.sp-op .mk svg.wd{width:clamp(7.1rem,14.1vw,12.2rem);height:auto}
+.sp-op .tt{grid-column:3/7}
+.sp-op h2{margin:-.12em 0 0;font-weight:300;font-size:clamp(2rem,4.3vw,4.1rem);line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.sp-op h2 span{display:block;color:#767676}
+.sp-op p{margin:clamp(1.1rem,2.2vw,2rem) 0 0;max-width:38rem;font-size:1rem;line-height:1.65}
+@media(max-width:860px){.sp-op{display:block}.sp-op .mk{margin-top:0}.sp-op .mk svg{height:5.5rem}.sp-op .mk svg.wd{width:7.1rem;height:auto}.sp-op .tt{margin-top:0}.sp-op .mk{margin-bottom:1.3rem}.sp-op h2{margin:0}}
+
+/* flags run past, edge to edge of the window; each is one grid column wide and one grid row high */
+.sp-flags{container-type:inline-size;overflow:hidden;margin-inline:calc(-1*var(--gut))}
+.sp-flags ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:sp-run 50s linear infinite}
+.sp-flags li{--cw:calc(100cqw - 2*var(--gut));flex:none;width:calc(var(--cw)/7);margin-right:calc(var(--cw)/70)}
+#top .sp-flags img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:.6rem;outline:1px solid rgba(0,0,0,.12);outline-offset:-1px}
+/* room for the flag that grows under the cursor */
+@media(prefers-reduced-motion:no-preference){.sp-flags{padding-block:2.5vw;margin-block:-2.5vw}.sp-flags li{will-change:transform}}
+@media(max-width:860px){.sp-flags li{width:34cqw;margin-right:3cqw}.sp-flags ul{animation-duration:42s}}
+@media(prefers-reduced-motion:reduce){.sp-flags{margin-inline:0}.sp-flags ul{animation:none;width:auto;flex-wrap:wrap}.sp-flags li{margin-bottom:calc(100cqw/70)}.sp-flags li[aria-hidden]{display:none}}
+
+/* lanyard close-up, a live ribbon */
+.sp-lan3{aspect-ratio:7/8;background:#101014;overflow:hidden;position:relative}
+.sp-lan3 canvas{position:absolute;inset:0;width:100%;height:100%}
+#top .sp-lan3 .cap{margin:0}
+
+#award3d .aw1{display:none}
+@media(max-width:860px){#top #award3d{aspect-ratio:1/1}#award3d .aw1{display:inline}#award3d .aw4{display:none}}
+#top .sp-show img{transition:none}
+@media(max-width:860px){#top .ci-row .sp-lany,#top .ci-row .sp-lany img{aspect-ratio:1/1}}
+#top .sp-lany .cap{background:#101014}
+/* lanyard: parallax while scrolling */
+#top .sp-lany{overflow:hidden;background:#141418}
+#top .sp-lany img{transition:none;transform-origin:50% 50%;will-change:transform}
+/* Firi: the 3D bottle from the brand identity page beside the mockup */
+.sp-op .mk img{display:block;width:clamp(7.1rem,14.1vw,12.2rem);height:auto}
+@media(max-width:860px){.sp-op .mk img{width:7.1rem}}
+@media(min-width:861px){#top .sp-firi{aspect-ratio:2/1;min-height:0;height:auto}}
+@media(max-width:860px){#top .sp-firi{aspect-ratio:4/5;min-height:0}}
+#top .sp-firi .cap{margin:0}
+
+/* phones: Corinna's own crops, and the tee before the grill photo */
+@media(max-width:860px){#top .sp-ph.mob{aspect-ratio:var(--arm)}#top .sp-ph.mob img{object-position:var(--posm)}#top #tee3d{order:-1}}
+/* phones: less white between blocks */
+@media(max-width:860px){.sp-ch{margin-top:3.6rem}}
+@media(max-width:860px){.sp-run li{padding:0 14px}}
+/* this page keeps its own space under the opening (style.css widens it for the brand identity page) */
+#top.sp section.ci-hero{padding-bottom:clamp(3.5rem,8vw,7rem)}
+/* phones: the same white above the logo band, below it and below the facts box */
+@media(max-width:860px){#top.sp section.ci-hero{padding-bottom:0}#top.sp .ci-dk{padding-top:0}.sp-run li{height:46px}.sp-band{margin-top:1.4rem}#top.sp section.ci-hero .ci-meta.tabs{margin-top:1.75rem}.sp-ch:first-of-type{margin-top:2.25rem}}
+
+/* still of each 3D object, shown until the model is ready */
+#top .p3{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto;pointer-events:none}#top .on3 .p3{visibility:hidden}#award3d canvas,#tee3d canvas,#cap3d canvas,#firi3d canvas{opacity:0}.on3 canvas{opacity:1!important}
+#tee3d .p3{object-position:50% 46.6%}#cap3d .p3{object-position:50% 44.6%}
+
+/* Credits: wider left column (2 of the 6 grid columns) */
+@media (min-width:861px){#top.sp .credits dt{grid-column:1/3}#top.sp .credits dd{grid-column:3/-1}}

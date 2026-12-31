@@ -12,6 +12,10 @@
     {
       "source": "/linkedin",
       "destination": "/index.html"
+    },
+    {
+      "source": "/sponsors",
+      "destination": "/sponsors.html"
     }
   ],
   "headers": [
