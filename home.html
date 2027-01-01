@@ -196,7 +196,7 @@ function pose(t){var o,u;
     for(var i=c-1;i>=0;i--){var w=i===n%3&&t>GONE?5*Math.sin((t-GONE)*19)*Math.exp(-(t-GONE)*4.5):0,E='translate('+SPOTS[i]+' '+(i?2:0)+') rotate('+(w+(i?i*20-30:0)*.8).toFixed(2)+' 0 -31)';
       mk(EGG,WHITE,E);mk(EGG,'e',E+' translate(4 2)');br('M-19-50C-18-70-8-79 1-78C14-76 20-58 18-46',3.2,E)}end()}
 
-  var words={walk:'Coming soon',sit:'Egg in progress',done:'Hatching a masterpiece'},now='walk',wt;
+  var words={walk:'Coming soon',sit:'Egg in progress',done:'Coming soon'},now='walk',wt;
   function tell(k){if(k===now)return;now=k;say.classList.add('off');clearTimeout(wt);wt=setTimeout(function(){say.textContent=words[k];say.classList.remove('off')},still?0:200)}
   function scene(t,n){tell(t<D-.05?'walk':t<LAY+.4?'sit':'done');eggs(t,n);on('hen');var o=pose(t);if(o.x<X0-1&&o.x>XE+1)side(o);end()}
 
