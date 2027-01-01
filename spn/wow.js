@@ -43,6 +43,17 @@ if(fl&&!rm&&fl.getAnimations)(function(){
   else next();
 });
 
+/* Arena film: line drawing to photo, silent; loads when near, plays only while in view, a tap pauses it */
+[].forEach.call(document.querySelectorAll('video.sp-film'),function(v){
+  var still=v.getAttribute('data-still'),held=false;
+  if(rm||!('IntersectionObserver' in window)){v.poster=still;return}
+  v.muted=true;
+  function go(){if(held)return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name==='NotAllowedError')v.poster=still})}
+  var near=new IntersectionObserver(function(e){if(!e[e.length-1].isIntersecting)return;near.disconnect();v.src=v.getAttribute(innerWidth<=760?'data-src-m':'data-src');v.preload='auto'},{rootMargin:'900px 0px'});near.observe(v);
+  new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting)go();else v.pause()},{threshold:.25}).observe(v);
+  v.addEventListener('click',function(){held=!v.paused;if(held)v.pause();else go()});
+});
+
 /* BEC windows: white, ink drawing, graphics, photo, once, then the photo stays; without motion only the photo stays */
 (function(){var f=document.getElementById('becgif');if(!f||rm||!('IntersectionObserver' in window))return;
   var st=[['blank',1500],['plan',2900],['mock',2300],['photo',5000]],ph=f.querySelector('.ph'),tm,seen=false;
@@ -156,11 +167,14 @@ function scene(host){
 window.__geo3=function(k,cb){var u='spn/'+k+'-geo.js',done;
 function here(){if(done)return;done=1;var s=document.createElement('script');s.src=u;s.onload=function(){cb(window[k+'Geo']())};document.body.appendChild(s)}
 try{var w=new Worker(u);w.onmessage=function(e){if(done)return;done=1;w.terminate();cb(e.data)};w.onerror=function(){w.terminate();here()}}catch(e){here()}};
-['tee3d','cap3d','award3d','firi3d'].forEach(function(id){var f=document.getElementById(id);if(!f)return;
-function go(){var s=document.createElement('script');s.src='spn/'+id+'.js';document.body.appendChild(s)}
-if(!('IntersectionObserver' in window))return go();
-var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.disconnect();go()}},{rootMargin:'2600px'});
-if(document.readyState==='complete')o.observe(f);else addEventListener('load',function(){o.observe(f)})});
+/* one after the other in page order, straight away: by the time the visitor scrolls there they already turn.
+   A model that comes near the screen jumps the queue. */
+(function(){var q=['tee3d','cap3d','award3d','firi3d'].map(function(id){return document.getElementById(id)}).filter(Boolean);
+function go(f,then){if(f.__go)return then&&then();f.__go=1;var s=document.createElement('script'),n=0;s.src='spn/'+f.id+'.js';document.body.appendChild(s);
+  if(then)(function w(){if(f.classList.contains('on3')||++n>60)then();else setTimeout(w,100)})()}
+function next(){var f=q.shift();if(f)go(f,function(){window.requestIdleCallback?requestIdleCallback(next,{timeout:600}):setTimeout(next,60)})}
+if('IntersectionObserver' in window)q.slice().forEach(function(f){var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.disconnect();go(f)}},{rootMargin:'1200px'});o.observe(f)});
+next()})();
 
 /* layout grid: same button, key and memory as the other pages of the site */
 (function(){var gl=document.getElementById('gl'),gt=document.getElementById('gt');if(!gl||!gt)return;

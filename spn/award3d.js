@@ -202,7 +202,7 @@ function setup(bin) {
     frame = undefined;
     if (spinning && previous) {
       const step = Math.min(42,now-previous);
-      awards.forEach(a=>{ if (a.held) return; a.ramp=Math.min(1,a.ramp+step/1400); a.angle -= step*.00057*a.ramp*a.ramp*(3-2*a.ramp); });
+      awards.forEach(a=>{ if (a.held || !fig.classList.contains('on3')) return; a.ramp=Math.min(1,a.ramp+step/500); a.angle -= step*.00057*a.ramp*a.ramp*(3-2*a.ramp); });
     }
     previous=now;
     const ratio = Math.min(window.devicePixelRatio || 1,2);
@@ -280,11 +280,11 @@ function setup(bin) {
     if (!seen.isIntersecting) {
       clearTimeout(wait); begun=false; setSpin(false);
       awards.forEach((a,i)=>{ a.angle=pose[i]; a.ramp=0; }); elevation=tilt; invalidate();
-    } else if (!begun && seen.intersectionRatio>=.6) {
+    } else if (!begun && seen.intersectionRatio>=.2) {
       begun=true;
-      if (!still) wait=setTimeout(()=>setSpin(true),1200);
+      if (!still) setSpin(true);
     }
-  },{threshold:[0,.6]}).observe(canvas);
+  },{threshold:[0,.2]}).observe(canvas);
   canvas.addEventListener("pointerdown",event=>{
     if (pointer || event.button!==0) return;
     const box = canvas.getBoundingClientRect(), across = columns(), down = 1;

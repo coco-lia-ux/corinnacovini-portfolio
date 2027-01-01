@@ -65,7 +65,7 @@ addEventListener('resize',resize);resize();
 // turns by itself while in view, stops while handled, then starts again
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let seen=false,wait=0;
 function stop(){auto=false;cancelAnimationFrame(frame);clearTimeout(wait)}
-function rotate(t){angle+=min(50,t-last)*.00057;last=t;draw();frame=requestAnimationFrame(rotate)}
+function rotate(t){if(fig.classList.contains('on3'))angle+=min(50,t-last)*.00057;last=t;draw();frame=requestAnimationFrame(rotate)}
 function start(){if(still||auto||!seen||drag!==null)return;auto=true;last=performance.now();frame=requestAnimationFrame(rotate)}
 function later(){clearTimeout(wait);wait=setTimeout(start,500)}
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;seen?start():stop()},{threshold:.15}).observe(canvas);
