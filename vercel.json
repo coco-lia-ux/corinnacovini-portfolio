@@ -9,7 +9,7 @@
           "value": "corinnacovini-sample.vercel.app"
         }
       ],
-      "destination": "https://corinnacovini.com/:path",
+      "destination": "https://www.corinnacovini.com/:path",
       "permanent": true
     }
   ],
