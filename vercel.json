@@ -1,5 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path((?!google2aa24a297e8e1e17\\.html).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "corinnacovini-sample.vercel.app"
+        }
+      ],
+      "destination": "https://corinnacovini.com/:path",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/home",
